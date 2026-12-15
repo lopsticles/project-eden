@@ -265,7 +265,14 @@ nav div{gap:14px;font-size:14px}
 <div class="installation">
 <details><summary>Windows ohne Python</summary><p>Entpacke das ZIP vollständig in einen eigenen Ordner und öffne <strong>Eden.exe</strong>. Das Terminal bleibt während der Simulation geöffnet. Die Beta ist nicht digital signiert. <a href="https://github.com/lopsticles/project-eden/releases/download/v1.0.0-beta.1/SHA256SUMS.txt">SHA-256-Prüfsummen aller Pakete</a></p></details>
 <details><summary>Linux und eigener Server</summary><p>Entpacke das Paket und führe im Projektordner <code>sh start-linux.sh</code> aus. Du brauchst Python mit venv. Für den Dauerbetrieb findest du Anleitungen für Linux und Proxmox in <strong>ERSTE-SCHRITTE.md</strong>.</p></details>
-<details><summary>Erste Welt ohne API-Schlüssel</summary><p>Lege im Browser eine neue Welt an und wähle „Regeln“. Du kannst später Sprachmodelle hinzufügen. Bei externen Anbietern können Kosten entstehen.</p></details>
+<details><summary>Wie füge ich ein KI-Modell hinzu?</summary>
+<p>Öffne Eden und wähle unter <strong>Wer denkt für die Bewohner?</strong> das Modell für dein Dorf. Mit <strong>Ohne KI</strong> kannst du sofort loslegen.</p>
+<p><strong>Ollama oder LM Studio</strong> · Lade ein Modell, etwa mit <code>ollama pull qwen3:8b</code>. In LM Studio startest du zusätzlich den lokalen Server. Wähle in Eden <strong>Auf diesem PC → Erneut suchen</strong> und das Modell aus der Liste.</p>
+<p><strong>OpenRouter</strong> · Erstelle einen <a href="https://openrouter.ai/keys">API-Schlüssel</a>. Wähle <strong>Über das Internet</strong>, füge den Schlüssel ein und kopiere die Modell-ID aus dem <a href="https://openrouter.ai/models">Modellkatalog</a> ins Feld <strong>Modell</strong>. Gib ein positives Monatslimit in US-Dollar ein. Bei 0 ist das Limit aus.</p>
+<p>Klicke auf <strong>Modell testen</strong>, wähle bei Bedarf ein Rückfallmodell und dann <strong>Welt starten</strong>. Externe Anfragen können schon beim Test Kosten verursachen.</p></details>
+<details><summary>Wie bekommt jeder Bewohner sein eigenes Modell?</summary>
+<p>Wähle in der <strong>2D-Ansicht</strong> einen Bewohner aus. Trage unter <strong>Sprachmodell</strong> die vollständige Kennung eines eingerichteten Anbieters ein, zum Beispiel <code>lokal:qwen3:8b</code>. Klicke auf <strong>Übernehmen</strong>. Ein leeres Feld stellt den Dorfstandard wieder her.</p>
+<p><a href="https://github.com/lopsticles/project-eden/blob/main/docs/modelle-einbinden.md">Anleitung für gemischte Dörfer, eigene Server, Claude und ChatGPT über Codex →</a></p></details>
 </div>
 <a href="https://github.com/lopsticles/project-eden">Quellcode auf GitHub</a> · <a href="#top">Nach oben ↑</a>
 </div>
