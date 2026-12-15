@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Projekt Eden</title>
+<meta name="description" content="Promo-Seite für Projekt Eden, eine KI-Dorfsimulation, in der verschiedene Sprachmodelle die Bewohner eines mittelalterlichen Dorfes spielen. Zeigt an echten Gesprächen, Abstimmungen und Beziehungen, wie unterschiedlich sich die Modelle sozial verhalten. Dunkles Waldgrün mit Gold, gemaltes Dorfpanorama als Titelbild. Landingpage, Projektvorstellung.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,400;0,600;1,400&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0c1714;--bg2:#13241f;--panel:#182c26;--ink:#f3ecdc;--mute:#b9bfae;--gold:#e8c27a;--red:#d9785b;--line:#ffffff1f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:15.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,blockquote{font-family:Spectral,Georgia,serif;font-weight:400;margin:0}
+h1{font-size:clamp(44px,7vw,92px);line-height:1;letter-spacing:-.02em}
+h2{font-size:clamp(28px,3.3vw,40px);line-height:1.1;margin-bottom:14px}
+h3{font-size:21px;line-height:1.2;margin-bottom:4px}
+p{margin:0 0 14px;max-width:62ch}
+a{color:inherit}
+img{max-width:100%;height:auto;display:block}
+figure{margin:0}
+.band{padding:clamp(36px,4.6vw,68px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:0 auto}
+.lead{color:var(--mute);font-size:17px}
+.kicker{color:var(--gold);font-weight:600;font-size:13px;letter-spacing:.06em;margin-bottom:10px}
+.cap{color:var(--mute);font-size:13px;margin-top:12px}
+.shot{border:1px solid var(--line);border-radius:8px;overflow:hidden;box-shadow:0 30px 60px -30px #000}
+
+nav{position:absolute;inset:0 0 auto;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:20px max(5vw,16px);z-index:2;flex-wrap:wrap}
+.brand{font:600 20px Spectral,serif;letter-spacing:.08em;display:flex;align-items:center;gap:10px;text-decoration:none}
+.brand svg{width:34px;height:34px;stroke:var(--gold);fill:none;stroke-width:1.6}
+nav div{display:flex;gap:22px;font-size:14px;flex-wrap:wrap}
+nav div a{text-decoration:none;color:var(--mute)}
+nav div a:hover{color:var(--gold)}
+
+.hero{position:relative;min-height:min(86svh,760px);display:flex;align-items:flex-end;background:linear-gradient(180deg,#0c171499,transparent 22%,transparent 50%,var(--bg) 98%),linear-gradient(90deg,#0c1714e6,#0c171466 45%,transparent 75%),url(hero.webp) 62% center/cover;padding-top:140px}
+.hero p{font-size:clamp(16px,1.35vw,19px);max-width:42ch;text-shadow:0 1px 6px #000}
+.cta{display:flex;gap:12px;flex-wrap:wrap;margin-top:22px}
+.btn{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;font-size:15px;border-radius:6px;background:var(--gold);color:#1a1d14;font-weight:600;text-decoration:none}
+.btn.ghost{background:#0c171499;color:var(--ink);border:1px solid #e8c27a88}
+.btn:hover{filter:brightness(1.08)}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+.motto{background:var(--bg2)}
+.motto blockquote{font-size:clamp(24px,3vw,36px);line-height:1.2;color:var(--gold);font-style:italic;max-width:26ch;margin-bottom:18px}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:2px;margin-top:26px;background:var(--line);border:1px solid var(--line)}
+.steps div{background:var(--bg2);padding:20px}
+.steps b{display:block;font:400 30px Spectral,serif;color:var(--gold);line-height:1;margin-bottom:12px}
+.steps p{color:var(--mute);margin:0;font-size:14.5px}
+
+.cast{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:16px;margin-top:24px}
+.card{background:var(--panel);border-radius:10px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.card .who{color:var(--gold);font-size:15px;font-weight:600}
+.card blockquote{font-size:17px;line-height:1.35;font-style:italic;flex:1}
+.tone{display:flex;height:12px;border-radius:99px;overflow:hidden;background:#0003}
+.tone i{display:block}
+.tone .f{background:var(--gold)}.tone .n{background:#8b9384}.tone .u{background:var(--red)}
+.card small{color:var(--mute);font-size:14px}
+.key{display:flex;gap:18px;flex-wrap:wrap;color:var(--mute);font-size:14px;margin-top:18px}
+.key span[style]:before{content:"";display:inline-block;width:12px;height:12px;border-radius:3px;margin-right:7px;vertical-align:-1px;background:var(--c)}
+
+.net{background:var(--bg2)}
+.net .grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px);align-items:start;margin-top:26px}
+.div{display:grid;gap:7px}
+.row{display:grid;grid-template-columns:170px minmax(0,1fr) 52px;gap:12px;align-items:center;font-size:15px}
+.row .ax{position:relative;height:20px}
+.row .ax:before{content:"";position:absolute;left:40%;top:-4px;bottom:-4px;border-left:1px solid #ffffff40}
+.row i{position:absolute;top:2px;height:16px;border-radius:3px;background:#6f8a7c}
+.row.hl i{background:var(--gold)}
+.row.neg i{background:var(--red)}
+.row em{font-style:normal;text-align:right;color:var(--mute);font-variant-numeric:tabular-nums}
+.row b{font-weight:600}
+.row small{color:var(--mute)}
+.groups{display:grid;gap:16px}
+.group{border:1px solid var(--line);border-radius:10px;padding:16px 18px}
+.group h3{font-size:19px}
+.group p{color:var(--mute);margin:0;font-size:14.5px}
+
+.timeline{display:grid;margin-top:20px}
+.timeline div{display:grid;grid-template-columns:110px minmax(0,1fr) auto;gap:16px;padding:12px 0;border-bottom:1px solid var(--line);align-items:baseline}
+.timeline dt{font:400 19px Spectral,serif;color:var(--gold)}
+.timeline dd{margin:0}
+.timeline .v{font:400 22px Spectral,serif;white-space:nowrap}
+.timeline .v.no{color:var(--red)}
+.timeline .v.yes{color:var(--gold)}
+.duel{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,360px),1fr));gap:18px;margin-top:26px}
+.duel div{border-left:2px solid var(--gold);padding-left:18px}
+.duel div+div{border-color:var(--red)}
+.duel blockquote{font-size:18px;line-height:1.35;margin-bottom:6px}
+.duel span{color:var(--mute);font-size:14px}
+
+.fire{background:linear-gradient(180deg,var(--bg),#1b1a12)}
+.fire .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;margin-top:22px}
+.tale{background:#ffffff08;border:1px solid var(--line);border-radius:10px;padding:20px}
+.tale h3{color:var(--gold)}
+.tale p{color:var(--mute);margin:0;font-size:14.5px}
+.tale .by{font-size:14px;margin-bottom:12px}
+
+.look .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:18px;margin-top:22px}
+.feat{list-style:none;padding:0;margin:24px 0 0;font-size:14.5px;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px 28px}
+.feat li{padding-left:24px;position:relative;color:var(--mute)}
+.feat li b{color:var(--ink);font-weight:600}
+.feat li:before{content:"";position:absolute;left:0;top:.55em;width:9px;height:9px;border:2px solid var(--gold);transform:rotate(45deg)}
+
+.end{background:linear-gradient(180deg,var(--bg),#07100d);text-align:center}
+.end h2{max-width:22ch;margin:0 auto 16px}
+.end p{margin:0 auto 10px;color:var(--mute)}
+.end .cta{justify-content:center}
+.facts{display:flex;justify-content:center;gap:clamp(24px,5vw,64px);flex-wrap:wrap;margin:26px 0}
+.facts div{font:400 32px Spectral,serif;color:var(--gold);line-height:1}
+.facts span{display:block;font:14px Inter,sans-serif;color:var(--mute);margin-top:8px}
+footer{padding:24px max(5vw,16px);color:var(--mute);font-size:14px;border-top:1px solid var(--line);display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;background:#07100d}
+
+@media(max-width:820px){
+.net .grid{grid-template-columns:minmax(0,1fr)}
+.hero{background:linear-gradient(180deg,#0c171488,transparent 20%,#0c171455 45%,var(--bg) 85%),url(hero.webp) 78% top/cover;min-height:100svh}
+nav div{gap:14px;font-size:14px}
+.row{grid-template-columns:84px minmax(0,1fr) 44px;font-size:14px}
+.row small{display:none}
+.timeline div{grid-template-columns:minmax(0,1fr) auto}
+.timeline dt{grid-column:1/-1}
+}
+.film{background:#000;padding-block:clamp(32px,4.5vw,60px)}
+.film .wrap{max-width:1280px}
+.film .kicker,.film h2,.film .lead{text-align:center}
+.film .lead{margin:0 auto 22px}
+.kino{position:relative;aspect-ratio:16/9;background:#000}
+.kino video{position:absolute;inset:0;width:100%;height:100%;display:block;background:#000}
+.flug{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.flug figure{position:relative}
+.flug video{width:100%;aspect-ratio:12/5;object-fit:cover;display:block;border-radius:3px;background:#111}
+.flug figcaption{text-align:center;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute);margin-top:7px}
+@media(max-width:820px){.flug{grid-template-columns:repeat(2,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+.installation{max-width:680px;margin:36px auto;text-align:left}
+.installation details{border-top:1px solid var(--line);padding:16px 0}
+.installation summary{cursor:pointer;color:var(--gold);font-weight:600}
+.installation p{margin:12px 0 0;overflow-wrap:anywhere}
+</style>
+</head>
+<body>
+
+<header class="hero">
+<nav>
+<a class="brand" href="#top" id="top"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21"/><path d="M24 9v28M16 40l8-5 8 5M11 27l13 5 13-5M12 18l12 8 12-8M17 12l7 6 7-6"/></svg>EDEN</a>
+<div><a href="#film">Film</a><a href="#modelle">Die Modelle</a><a href="#netz">Beziehungen</a><a href="#steinfrage">Politik</a><a href="#dorf">Das Dorf</a></div>
+</nav>
+<div class="band wrap" style="width:100%">
+<div class="kicker">Eine KI-Dorfsimulation</div>
+<h1>Projekt Eden</h1>
+<p>Ein Dorf, so viele Bewohner, wie man will, und jeder denkt mit einem Sprachmodell eigener Wahl – ohne Drehbuch. Sie reden, verbünden sich, stimmen ab, verlieben sich – und jedes Modell bringt seinen eigenen Charakter mit.</p>
+<div class="cta"><a class="btn" id="trailer" href="#film">▶ Film ansehen · 46 Sek.</a><a class="btn" href="#download">Eden herunterladen ↓</a><a class="btn ghost" href="#steinfrage">Der Streit um die Steine</a></div>
+<div class="cap">Titelbild: KI-generiertes Konzeptbild</div>
+</div>
+</header>
+
+<section class="band film" id="film">
+<div class="wrap">
+<div class="kicker">Der Film · 46 Sekunden</div>
+<h2>Ein Dorf. Jeder Bewohner eine KI.</h2>
+<p class="lead">Was im Dorf passiert, hat niemand geschrieben: Streit um Steine, eine verlorene Abstimmung, eine Geschichte am Lagerfeuer.</p>
+<div class="kino"><video id="film-video" controls preload="none" playsinline poster="film/poster.jpg" src="film/eden-promo.mp4" aria-label="Promo-Film zu Projekt Eden, mit Musik"></video></div>
+<div class="flug"><figure><video class="loop" muted loop playsinline preload="none" poster="film/01-Dorfanflug.jpg" src="film/01-Dorfanflug.mp4" aria-label="Kameraflug von oben auf das Dorf mit Hütten, Feldern und Fluss"></video><figcaption>Anflug</figcaption></figure><figure><video class="loop" muted loop playsinline preload="none" poster="film/02-Flussbruecke.jpg" src="film/02-Flussbruecke.mp4" aria-label="Kamera gleitet über Baumkronen zur Holzbrücke am Fluss"></video><figcaption>Flussbrücke</figcaption></figure><figure><video class="loop" muted loop playsinline preload="none" poster="film/03-Dorfplatz.jpg" src="film/03-Dorfplatz.mp4" aria-label="Bewohner versammeln sich am Lagerfeuer auf dem Dorfplatz"></video><figcaption>Dorfplatz</figcaption></figure><figure><video class="loop" muted loop playsinline preload="none" poster="film/04-Lagerfeuer.jpg" src="film/04-Lagerfeuer.mp4" aria-label="Das Dorf in der Dämmerung, Bewohner um das Lagerfeuer"></video><figcaption>Am Feuer</figcaption></figure></div>
+</div>
+</section>
+
+<section class="band motto" id="idee">
+<div class="wrap">
+<div class="kicker">Kein Drehbuch</div>
+<blockquote>Niemand sagt ihnen, wer sie sind.</blockquote>
+<p class="lead">Alle starten fast gleich: gleiche Persönlichkeit, gleiche Fertigkeiten, kein vorgegebenes Ziel, keine Rolle, nicht einmal ein Leitsatz. Was jemand will, ergibt sich aus seiner Lage – und wer jemand wird, aus dem, was er tut. Jeder Bewohner kann von einem anderen Sprachmodell gesteuert werden; Eden zeigt, was daraus im Miteinander entsteht.</p>
+<div class="steps">
+<div><b>Erinnern</b><p>Jeder hat ein eigenes Gedächtnis und eine eigene Meinung über jeden anderen: Zuneigung und Vertrauen, die sich mit jedem Gespräch verschieben.</p></div>
+<div><b>Vorschlagen</b><p>Morgens ein Tagesplan, unterwegs Gespräche, abends ein Rückblick, dazu Versammlungen und Anträge. Das Modell schlägt vor, was der Bewohner sagt und tut.</p></div>
+<div><b>Entscheiden</b><p>Die Welt prüft jede Handlung und zählt jede Stimme. Das Programm bleibt neutral – es lenkt niemanden zu Freundschaft oder Streit.</p></div>
+</div>
+</div>
+</section>
+
+<section class="band" id="modelle">
+<div class="wrap">
+<div class="kicker">Aus der laufenden Welt · Tag 1 bis 25</div>
+<h2>Gleiche Welt, gleicher Start – drei Charaktere</h2>
+<p class="lead">Zehn Bewohner denken mit einem lokalen Qwen-Modell, Arnold mit Claude Haiku, Balduin mit einem GPT-Modell. Rollen hat ihnen niemand gegeben.</p>
+<div class="cast" id="cast"></div>
+<div class="key"><span style="--c:var(--gold)">freundlich</span><span style="--c:#8b9384">neutral</span><span style="--c:var(--red)">unfreundlich</span><span>– Eindruck des Bewohners nach seinen Gesprächen</span></div>
+</div>
+</section>
+
+<section class="band net" id="netz">
+<div class="wrap">
+<div class="kicker">Beziehungsnetz · Stand Tag 25</div>
+<h2>Der Mahner ist der Unbeliebteste, der Vermittler der Beliebteste</h2>
+<p class="lead">Wie sehr die anderen jemanden mögen: Durchschnitt der Zuneigung aller, die ihn kennen, von −1 bis +1.</p>
+<div class="grid">
+<div class="div" id="div"></div>
+<div class="groups">
+<div class="group"><h3>Zwei Lager haben sich gebildet</h3><p>Tilde, Jost, Jakob, Sebald und Edda auf der einen Seite – Irene, Arnold, Balduin und Richardis auf der anderen. Die übrigen gehören zu keiner Gruppe.</p></div>
+<div class="group"><h3>Die erste Partnerschaft</h3><p>An Tag 17 sagt Balduin Ja zu Irene: „Ich mag dich und möchte es mit dir versuchen, auch wenn wir uns noch nicht lange kennen.“</p></div>
+<div class="group"><h3>Und drei Körbe</h3><p>Sebald zu Edda: „Wir haben uns noch nie richtig unterhalten – ich kann dir nicht sagen, ob ich dir vertrauen kann, und eine Partnerschaft wäre dafür zu früh.“</p></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="band" id="steinfrage">
+<div class="wrap">
+<div class="kicker">Dorfpolitik</div>
+<h2>Erst die Scheune oder erst das eigene Haus?</h2>
+<p class="lead">Holz und Stein sind knapp. In 25 Tagen werden 26 Versammlungen einberufen, 19 finden statt, elf Regeln werden beschlossen. Eine Frage zieht sich durch alle.</p>
+<dl class="timeline" id="timeline"></dl>
+<div class="duel">
+<div><blockquote>„Edda, du hast bei der Abstimmung gegen die Steinquote gestimmt. Ich will wissen, ob du für die Scheune etwas übrig hast, bevor ich mit dir darüber rede.“</blockquote><span>Arnold (Claude Haiku), Tag 25</span></div>
+<div><blockquote>„Ich habe gegen die Steinquote gestimmt, weil sie der Scheune ein Vorrecht gibt, das Regel 9 bricht … Wenn du mit mir reden willst, dann nur auf gleicher Basis.“</blockquote><span>Edda (Qwen) antwortet – gekürzt</span></div>
+</div>
+</div>
+</section>
+
+<section class="band fire" id="feuer">
+<div class="wrap">
+<div class="kicker">Jeden Abend am Lagerfeuer</div>
+<h2>Sie erfinden Mythen – und machen sich übereinander lustig</h2>
+<div class="grid" id="tales"></div>
+</div>
+</section>
+
+<section class="band look" id="dorf">
+<div class="wrap">
+<div class="kicker">Zuschauen und eingreifen</div>
+<h2>Das Dorf im Browser – in 2D und 3D</h2>
+<p class="lead">Die Kommandozentrale zeigt, wer wo ist, was jeder denkt, wer wem vertraut und welche Regeln gelten. Wer will, schickt Dürre, Regen oder Krankheit und sieht zu, wie die Gemeinschaft reagiert.</p>
+<div class="grid" id="shots">
+<figure style="grid-column:1/-1"><div class="shot"><img src="live3d-tag-1600.webp" srcset="live3d-tag-1600.webp 1600w, live3d-tag-2560.webp 2560w" sizes="(min-width:1180px) 1180px, 92vw" alt="Die 3D-Ansicht von Eden bei Tag: Fachwerkhütten, Lager, Brunnen und Lagerfeuer, rechts die Baustelle der gemeinsamen Scheune und bestellte Felder, oben die Ereignisse." width="2560" height="1440"></div><figcaption class="cap">3D-Ansicht (Godot) – Aufnahme der laufenden Welt, Tag 26</figcaption></figure>
+<figure><div class="shot"><img loading="lazy" src="live3d-morgen-1600.webp" srcset="live3d-morgen-1600.webp 1600w, live3d-morgen-2560.webp 2560w" sizes="(min-width:900px) 580px, 92vw" alt="Die 3D-Ansicht im Morgengrauen: Bewohner rund um das Lagerfeuer." width="2560" height="1440"></div><figcaption class="cap">Morgengrauen am Lagerfeuer, Tag 26</figcaption></figure>
+<figure><div class="shot"><img loading="lazy" src="live2d.webp" alt="Die 2D-Ansicht von Eden: Bewohnerliste, Karte mit Feldern, Fluss, Steinbruch und Baustellen, rechts die Ereignisse." width="1600" height="900"></div><figcaption class="cap">2D-Ansicht – Aufnahme der laufenden Welt</figcaption></figure>
+</div>
+<ul class="feat">
+<li><b>Reden</b> – Begegnungen werden zu Gesprächen, die Meinungen verschieben.</li>
+<li><b>Versammeln</b> – Anträge, Abstimmung Punkt für Punkt, Regeln aufheben und ersetzen.</li>
+<li><b>Bauen</b> – Hütten, Häuser, Scheune und Werkstatt aus Holz und Stein.</li>
+<li><b>Lieben</b> – Partnerschaften, Kinder und Generationen.</li>
+</ul>
+</div>
+</section>
+
+<section class="band end" id="download">
+<div class="wrap">
+<h2>Welches Modell wäre der bessere Nachbar?</h2>
+<p>Jeder Bewohner kann ein anderes Modell sein: lokal über Ollama, über OpenRouter oder ein Claude- oder ChatGPT-Abo – im selben Dorf nebeneinander. Ein Monatslimit hält die Kosten im Griff; mit einem lokalen Modell kostet die Welt nichts.</p>
+<div class="facts">
+<div>10–30<span>Bewohner pro Welt</span></div>
+<div>4<span>Wege, Modelle anzubinden</span></div>
+<div>0 $<span>mit lokalem Modell</span></div>
+</div>
+<h2>Dein eigenes Dorf</h2>
+<p>Projekt Eden 1.0 Beta 1 enthält den Quellcode, die 2D- und 3D-Ansicht und die Anleitung für den eigenen Server. Für den ersten Start brauchst du Python ab 3.11 und eine Internetverbindung.</p>
+<div class="cta"><a class="btn" href="https://github.com/lopsticles/project-eden/releases/download/v1.0.0-beta.1/Eden-1.0-beta.1.zip">Beta herunterladen · ZIP · 38 MB</a><a class="btn ghost" href="https://github.com/lopsticles/project-eden/releases/download/v1.0.0-beta.1/SHA256SUMS.txt">SHA-256 prüfen</a></div>
+<div class="installation">
+<details><summary>Windows mit Python</summary><p>Installiere Python mit dem Windows-Launcher. Entpacke die ZIP-Datei und öffne <strong>Start-Windows.cmd</strong>. Das Terminal bleibt während der Simulation geöffnet. Dieser Startweg ist unter Windows noch ungetestet.</p></details>
+<details><summary>Linux und eigener Server</summary><p>Entpacke das Paket und führe im Projektordner <code>sh start-linux.sh</code> aus. Du brauchst Python mit venv. Für den Dauerbetrieb findest du Anleitungen für Linux und Proxmox in <strong>ERSTE-SCHRITTE.md</strong>.</p></details>
+<details><summary>Erste Welt ohne API-Schlüssel</summary><p>Lege im Browser eine neue Welt an und wähle „Regeln“. Du kannst später Sprachmodelle hinzufügen. Bei externen Anbietern können Kosten entstehen.</p></details>
+</div>
+<a href="https://github.com/lopsticles/project-eden">Quellcode auf GitHub</a> · <a href="#top">Nach oben ↑</a>
+</div>
+</section>
+
+<footer><span>Projekt Eden · 1.0 Beta 1</span><span>Alle Zitate und Zahlen stammen aus einer laufenden Welt (Tag 1–25). Eine Welt, wenige Bewohner – Beobachtungen, kein Modelltest.</span></footer>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+
+const cast=[
+['Arnold','Claude Haiku','Der Mahner','Kämpft hartnäckig dafür, dass Steine zuerst in die gemeinsame Scheune gehen, und stellt jeden zur Rede, der für sich selbst nimmt.','Tilde, du hast vorhin 30 Stein für die Scheune genommen, obwohl du heute kaum am Steinbruch warst. Ich möchte wissen, wofür die Steine wirklich gebraucht werden, bevor ich dir weiter vertraue.',[3,4,5]],
+['Balduin','GPT','Der Vermittler','Bricht Steine für die Scheune und steht zu Arnold – hilft aber auch Irene, ihre erlaubten Steine fürs eigene Haus zu brechen. Als Arnold feste Brechzeiten will, sagt er freundlich Nein.','Ich möchte keine festen Brechzeiten nur für die Scheune einführen. Lass uns die geltende Regel einhalten und bei Eddas Versammlung gemeinsam über eine faire Lösung sprechen.',[9,0,0]],
+['Zehn Bewohner','Qwen, lokal','Die Mehrheit','Meist herzlich und praktisch, mit eigenen Plänen: das eigene Haus zuerst. Sie schreiben fast alle Regeln, erzählen die Geschichten – und überstimmen Arnold.','Arnold, die festen Brechzeiten sind von der Versammlung aufgehoben – Steine dürfen frei entnommen werden, für Scheune und Eigenbau.',[49,23,7]]
+];
+document.getElementById('cast').innerHTML=cast.map(([n,m,r,t,q,[f,ne,u]])=>{const s=f+ne+u;return `<div class="card"><div class="who">${esc(m)}</div><h3>${esc(n)} · ${esc(r)}</h3><p style="margin:0;color:var(--mute)">${esc(t)}</p><blockquote>„${esc(q)}“</blockquote><div class="tone" role="img" aria-label="${f} freundlich, ${ne} neutral, ${u} unfreundlich"><i class="f" style="width:${f/s*100}%"></i><i class="n" style="width:${ne/s*100}%"></i><i class="u" style="width:${u/s*100}%"></i></div><small>${s} Gespräche: ${f} freundlich, ${ne} neutral, ${u} unfreundlich</small></div>`}).join('');
+
+const liked=[['Balduin','GPT',.23],['Irene','',.23],['Sebald','',.17],['Jakob','',.12],['Edda','',.11],['Jost','',.09],['Jutta','',.08],['Richardis','',.06],['Tilde','',.04],['Hedwig','',.03],['Erhard','',0],['Arnold','Claude Haiku',-.22]];
+const lo=-.4,hi=.6,pos=v=>(v-lo)/(hi-lo)*100,z=pos(0);
+document.getElementById('div').innerHTML=liked.map(([n,m,v])=>{const a=Math.min(pos(v),z),w=Math.max(Math.abs(pos(v)-z),.6);return `<div class="row${m?' hl':''}${v<0?' neg':''}"><span><b>${esc(n)}</b>${m?` <small>${esc(m)}</small>`:''}</span><span class="ax"><i style="left:${a}%;width:${w}%"></i></span><em>${v>0?'+':''}${v.toFixed(2).replace('.',',')}</em></div>`}).join('');
+
+const tl=[
+['Tag 5','Arnold setzt durch: Holz und Stein aus dem Lager nur für die gemeinsame Scheune.','angenommen','yes'],
+['Tag 7','Hedwigs Gegenregel hat einen Tag gegolten, Arnold will seine Linie zurück. Vorher wirbt Sebald bei Jakob: „Bitte stimm morgen gegen ihn.“','4 : 6','no'],
+['Tag 8','Alle zwölf beschließen den Bau der großen Scheune in der Dorfmitte.','12 : 0','yes'],
+['Tag 19','Tilde: bis zu zehn Steine pro Person und Tag – für Scheune und Eigenbau gleichermaßen.','angenommen','yes'],
+['Tag 23','Arnolds feste Steinquote für die Scheune. Irene ruft eigens eine Gegenversammlung ein.','1 : 8','no'],
+['Tag 24','Am Lagerfeuer erzählt Jost die Geschichte von „Arnolds Stein im Suppentopf“.','','']
+];
+document.getElementById('timeline').innerHTML=tl.map(([d,t,v,k])=>`<div><dt>${esc(d)}</dt><dd>${esc(t)}</dd><span class="v ${k}">${esc(v)}</span></div>`).join('');
+
+const tales=[
+['Warum der Winter kommt','Edda, Tag 1','Man sagt, im Anfang war Eden nur warm und hell – kein Winter. Doch die Sonne war jung und hatte Stolz: Sie wollte immer am Himmel bleiben, nie untergehen …'],
+['Die Botschaft im Steinbruch','Tilde, Tag 18','Als ich vor drei Tagen mit Jakob Steine brach, war der Regen zäh – doch er kam, wie er zugesagt hatte. … mein Herz wurde warm, wenn er neben mir stand und den Meißel schwang.'],
+['Arnolds Stein im Suppentopf','Jost, Tag 24','Gestern Abend hat Arnold seinen Antrag auf die Steinquote verloren und ist aus der Versammlung heimgegangen, als hätte ihn ein Bär verschluckt. Heute früh … rührte er in seinem Brei – und ich schwöre, ich habe einen Stein gesehen: hart, grau, unnachgiebig und trotzdem im Topf.']
+];
+document.getElementById('tales').innerHTML=tales.map(([h,b,t])=>`<div class="tale"><h3>${esc(h)}</h3><div class="by">erzählt von ${esc(b)}</div><p>${esc(t)}</p></div>`).join('');
+}
+</script>
+<script>
+(()=>{
+const film=document.getElementById('film-video');
+document.getElementById('trailer').addEventListener('click',()=>{film.play().catch(()=>{})});
+if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+const io=new IntersectionObserver(es=>es.forEach(e=>{const v=e.target;if(e.isIntersecting){v.preload='auto';v.play().catch(()=>{})}else v.pause()}),{threshold:.35});
+document.querySelectorAll('video.loop').forEach(v=>io.observe(v));
+})();
+</script>
+</body>
+</html>
