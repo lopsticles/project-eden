@@ -3,24 +3,71 @@
 Jeder Bewohner kann von einem Sprachmodell („KI“) gesteuert werden: Es plant seinen Tag, führt
 Gespräche, blickt abends zurück. Ohne Modell leben die Bewohner nach festen Regeln.
 
-Es gibt drei Wege. Du kannst sie mischen und jedem Bewohner in seinem Profil ein eigenes Modell geben.
+## Erste Einrichtung im Browser
 
-| Weg | Kostet | Braucht | Gut für |
-| --- | --- | --- | --- |
-| **Ohne KI** | nichts | nichts | Ausprobieren, sofort startklar |
-| **Lokal** (Ollama oder LM Studio) | nichts (Strom) | einen PC mit Grafikkarte, ab 8 GB Grafikspeicher | Dauerbetrieb ohne laufende Kosten |
-| **OpenRouter** (im Internet) | wenige Cent bis Euro je Tag, je nach Modell und Tempo | ein Konto mit etwas Guthaben | ohne eigene Grafikkarte, viele Modelle zur Auswahl |
+1. Starte **Eden.exe** oder unter Linux `sh start-linux.sh`. Wenn die Welt bereits über den Launcher läuft, öffne `/start/` an der Eden-Adresse und wähle **Anhalten und neu wählen**. Wähle die vorhandene Welt zum Fortsetzen.
+2. Unter **Wer denkt für die Bewohner?** entscheidest du, wie Eden das Standardmodell erreicht. Mit **Ohne KI** kannst du die Welt sofort ausprobieren.
+3. Richte einen der unten beschriebenen Anbieter ein. Klicke bei einem KI-Modell auf **Modell testen**. Dabei schickt Eden eine Anfrage an das Modell. Bei einem kostenpflichtigen Anbieter kann bereits diese Anfrage Geld kosten.
+4. Wähle unter **Wenn das Modell ausfällt** bei Bedarf ein Rückfallmodell. Starte zum Ausprobieren mit einem Simulationstag pro Stunde und klicke auf **Welt starten**.
 
-Dazu kommt das **Rückfallmodell**: Ist das Modell gerade besetzt, nicht erreichbar oder am Limit,
-antwortet für diese eine Entscheidung das Rückfallmodell. Typisch: lokal als Hauptmodell, OpenRouter als
-Rückfall – dann läuft die Welt auch weiter, wenn der PC die Grafikkarte gerade für etwas anderes braucht.
+### Lokal auf deinem PC oder einem anderen Rechner
 
-> **Am einfachsten geht alles über die Startseite** (`eden start`): Dort wählst du den Weg, Eden
-> sucht lokale Modelle selbst, ein Knopf prüft, ob das Modell antwortet, und die Einstellungen
-> werden gespeichert. Die Abschnitte unten erklären, was dahintersteckt – und wie man es von Hand in
-> den beiden Einstellungsdateien im Eden-Ordner einträgt: **`config.toml`** (allgemein) und
-> **`config.local.toml`** (Geheimes wie Schlüssel – diese Datei gibst du nie weiter).
-> Vorlage mit allen Einstellungen: `config.example.toml`.
+- **Ollama** – installiere Ollama und lade z. B. mit `ollama pull qwen3:8b` ein Modell. Mit `ollama list` siehst du die installierten Modellnamen.
+- **LM Studio** – lade das gewünschte Modell und starte unter **Developer** den lokalen Server.
+- Wähle in Eden **Auf diesem PC → Erneut suchen** und im Feld **Modell** den passenden Eintrag. Bleibt die Liste leer, prüfe, ob der Modellserver läuft und das Modell geladen ist.
+- **Eden läuft auf Proxmox, das Modell auf deinem PC?** Öffne **Modell läuft auf einem anderen Rechner?** und trage die vom Eden-Server erreichbare Adresse ein, etwa `192.168.1.20:11434` für Ollama oder `192.168.1.20:1234` für LM Studio. Ersetze die Beispiel-IP durch die Adresse deines PCs. Klicke auf **Suchen** und wähle das Modell. `localhost` bezeichnet hier den Rechner, auf dem Eden läuft.
+
+### Über das Internet mit OpenRouter
+
+1. Erstelle unter [OpenRouter Keys](https://openrouter.ai/keys) einen Schlüssel und prüfe dein Guthaben.
+2. Klicke auf **Über das Internet**. Kopiere den Schlüssel ausschließlich ins Feld **Schlüssel**.
+3. Kopiere aus dem [Modellkatalog](https://openrouter.ai/models) die ID des gewünschten Modells ins Feld **Modell**, zum Beispiel `qwen/qwen3.7-flash`, sofern verfügbar. Auf der Startseite ergänzt Eden das Präfix `openrouter:` selbst.
+4. Trage unter **Höchstens je Monat (US-Dollar)** beispielsweise `5` ein. **0 schaltet das Monatslimit aus.** Prüfe zusätzlich die Kosten beim Anbieter. Bei „Preis unbekannt“ wähle ein Modell, dessen Preis Eden kennt.
+
+### Einzelnen Bewohnern andere Modelle geben
+
+Öffne die **2D-Ansicht** unter `/2d`, wähle den Bewohner und öffne **Sprachmodell**. Gib hier die vollständige Kennung **mit Präfix** ein. Klicke auf **Übernehmen**. Die Auswahl gilt ab der nächsten Anfrage. Falls Eden einen Zugangsschlüssel verlangt, verwende den Steuerschlüssel des Eden-Servers.
+
+| Eingabe im Profil | Wirkung |
+| --- | --- |
+| `lokal:qwen3:8b` | Nutzt das Modell qwen3:8b auf dem eingerichteten lokalen Server. |
+| `openrouter:qwen/qwen3.7-flash` | Nutzt die angegebene Modell-ID mit dem gespeicherten OpenRouter-Schlüssel. |
+| `claude:haiku` | Nutzt den separat eingerichteten Claude-Anbieter. |
+| Feld leeren und **Übernehmen** | Folgt wieder dem Standardmodell der Welt. |
+
+**Beispiel für ein gemischtes Dorf.** Wähle Ollama als Hauptmodell und OpenRouter als Rückfallmodell. Hinterlege dafür den Schlüssel und das Monatslimit. Nach dem Start gibst du nur einem Bewohner die gewünschte OpenRouter-Kennung. Die übrigen verwenden weiter das lokale Modell. Bei einem Ausfall des lokalen Modells können auch ihre Anfragen über den kostenpflichtigen Rückfall laufen.
+
+## Claude und ChatGPT auf einem eigenen Linux-Server
+
+Diese beiden Wege setzen eine separat eingerichtete Kommandozeilenanwendung voraus. Die drei Kacheln der Startseite bieten dafür keine eigene Anmeldung. Konfiguriere den Anbieter im Eden-Ordner in `config.local.toml`. Ergänze einen vorhandenen Abschnitt, statt ihn doppelt anzulegen. Halte diese Datei und die Anmeldedaten privat.
+
+**Claude** – folge der [Einrichtung für Claude Code](betrieb-proxmox.md) und verwende danach z. B. `claude:haiku` im Bewohnerprofil.
+
+**ChatGPT über Codex** – installiere die Codex-CLI auf dem Eden-Rechner. Führe im Projektordner als Benutzer des Eden-Dienstes folgende Befehle aus und melde dich mit ChatGPT an.
+
+```bash
+command -v codex
+mkdir -p data/codex-heim
+chmod 700 data/codex-heim
+CODEX_HOME="$PWD/data/codex-heim" codex login
+CODEX_HOME="$PWD/data/codex-heim" codex login status
+```
+
+Setze in `config.local.toml` bei `programm` den vollständigen Pfad aus `command -v codex` ein. Eden erwartet im eingestellten Verzeichnis eine Datei `auth.json`. Prüfe, ob sie vorhanden ist, ohne ihren Inhalt zu teilen.
+
+```toml
+[anbieter.codex]
+art = "codex-abo"
+programm = "/usr/local/bin/codex"
+heim = "data/codex-heim"
+max_je_stunde = 30
+```
+
+Starte Eden neu. Bei einem systemd-Dienst nutze dafür `sudo systemctl restart eden`. Trage im Profil `codex:MODELL-ID` ein und ersetze `MODELL-ID` durch den exakten Modellnamen aus deiner Codex-Auswahl. Die Abos haben eigene Nutzungsgrenzen. Das OpenRouter-Monatslimit regelt diese Anfragen nicht.
+
+## Manuelle Einrichtung für den Serverbetrieb
+
+Wer Eden direkt mit `eden server` betreibt, trägt die Einstellungen im Projektordner in `config.toml` und geheime Werte in `config.local.toml` ein. Die folgenden Beispiele zeigen die jeweiligen Abschnitte.
 
 ## 1. Ohne KI
 
@@ -104,10 +151,10 @@ warten_s = 300       # so lange wartet die Welt morgens höchstens auf die Plän
    ```toml
    [ki]
    standard = "openrouter:qwen/qwen3.7-flash"   # günstig und erprobt
-   budget_monat_usd = 10.0                       # höchstens so viel je Monat, danach Regeln
+   budget_monat_usd = 10.0                       # Monatslimit in US-Dollar
    ```
 
-Eden kennt die Preise von OpenRouter und hört rechtzeitig auf, bevor ein Limit überschritten wird.
+Eden berechnet die Kosten anhand der bekannten Preise. Prüfe zusätzlich das Limit des Schlüssels bei OpenRouter.
 Was es bisher gekostet hat, steht im Reiter **KI**.
 
 ## 4. Rückfallmodell

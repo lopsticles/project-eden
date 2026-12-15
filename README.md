@@ -6,6 +6,22 @@ anderen Sprachmodell gesteuert werden (lokal über Ollama oder über OpenRouter)
 
 [**1.0 Beta 1 herunterladen**](https://github.com/lopsticles/project-eden/releases/tag/v1.0.0-beta.1) · [Film und Dorf](https://lopsticles.github.io/project-eden/) · [Installation und erste Welt](ERSTE-SCHRITTE.md) · [Eigener Server](docs/betrieb-selbst.md) · [Proxmox](docs/betrieb-proxmox.md)
 
+## Wie füge ich KI-Modelle hinzu?
+
+Öffne **Eden.exe** oder starte unter Linux `sh start-linux.sh`. Wähle auf der Startseite unter **„Wer denkt für die Bewohner?“** das Standardmodell für dein Dorf.
+
+| Du möchtest … | So geht es |
+| --- | --- |
+| Ollama nutzen | Lade zum Beispiel mit `ollama pull qwen3:8b` ein Modell. Wähle **Auf diesem PC → Erneut suchen** und dann das Modell aus der Liste. |
+| LM Studio nutzen | Lade ein Modell in LM Studio und starte dort den lokalen Server. Wähle in Eden **Auf diesem PC → Erneut suchen** und das geladene Modell. |
+| OpenRouter nutzen | Erstelle einen [API-Schlüssel](https://openrouter.ai/keys). Wähle **Über das Internet**, füge ihn unter **Schlüssel** ein und trage unter **Modell** die Modell-ID aus dem [Katalog](https://openrouter.ai/models) ein. Setze ein positives Monatslimit in US-Dollar. **0 deaktiviert das Monatslimit.** |
+
+Klicke auf **Modell testen**. Bei Erfolg kannst du ein Rückfallmodell wählen, das Tempo einstellen und **Welt starten** anklicken. Auch der Test kann bei einem externen Anbieter Geld kosten.
+
+**Verschiedene Modelle im selben Dorf** kannst du in der **2D-Ansicht** einstellen. Wähle einen Bewohner, öffne **Sprachmodell**, trage zum Beispiel `lokal:qwen3:8b` ein und klicke auf **Übernehmen**. Leere das Feld und bestätige erneut, um zum Dorfstandard zurückzukehren.
+
+[Ausführliche Anleitung mit Beispielen für OpenRouter, eigene Server, Claude und ChatGPT über Codex](docs/modelle-einbinden.md)
+
 ## Aufbau
 
 | Ordner | Inhalt |
