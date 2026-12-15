@@ -1,14 +1,14 @@
 # Projekt Eden 1.0 Beta 1
 
-Entpacke die ZIP-Datei vollständig in einen eigenen, beschreibbaren Ordner. Das Paket enthält die 2D- und 3D-Browseransicht. Für die erste Installation brauchst du Internet und Python ab 3.11.
+[Alle Downloads](https://github.com/lopsticles/project-eden/releases/tag/v1.0.0-beta.1) · Entpacke die ZIP-Datei vollständig in einen eigenen, beschreibbaren Ordner. Alle drei Beta-Pakete enthalten die 2D- und 3D-Browseransicht. Die automatisch erzeugten Quellcode-Archive enthalten keinen 3D-Export.
 
 ## Windows
 
-Installiere Python mit dem Python-Launcher für Windows. Öffne im entpackten Ordner per Doppelklick **Start-Windows.cmd**. Lass das Terminal während der Simulation geöffnet. Falls der Browser nicht aufgeht, öffne die im Terminal angezeigte Adresse.
+Lade **Eden-1.0-beta.1-Windows.zip** oder **Eden-1.0-beta.1-Windows-mit-3D-Programm.zip** herunter und öffne nach dem Entpacken **Eden.exe**. Lass das Terminal während der Simulation geöffnet. Python und Git sind in beiden Fällen nicht erforderlich. Die Beta ist nicht digital signiert.
 
 ## Linux
 
-Auf Debian oder Ubuntu brauchst du python3 und python3-venv. Öffne ein Terminal im entpackten Ordner und führe `sh start-linux.sh` aus.
+Lade **Eden-1.0-beta.1.zip** herunter. Die erste Installation braucht Python ab 3.11 und Internet. Auf Debian oder Ubuntu brauchst du python3 und python3-venv. Öffne ein Terminal im entpackten Ordner und führe `sh start-linux.sh` aus.
 
 ## Die erste Welt
 

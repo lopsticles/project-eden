@@ -4,7 +4,7 @@ Eine dauerhafte KI-Zivilisation: 10–30 autonome Bewohner leben in einem mittel
 Dorf, bilden über Generationen eine eigene Gesellschaft – und jeder Bewohner kann von einem
 anderen Sprachmodell gesteuert werden (lokal über Ollama oder über OpenRouter).
 
-[**1.0 Beta 1 herunterladen**](https://github.com/lopsticles/project-eden/releases/download/v1.0.0-beta.1/Eden-1.0-beta.1.zip) · [Film und Dorf](https://lopsticles.github.io/project-eden/) · [Installation und erste Welt](ERSTE-SCHRITTE.md) · [Eigener Server](docs/betrieb-selbst.md) · [Proxmox](docs/betrieb-proxmox.md)
+[**1.0 Beta 1 herunterladen**](https://github.com/lopsticles/project-eden/releases/tag/v1.0.0-beta.1) · [Film und Dorf](https://lopsticles.github.io/project-eden/) · [Installation und erste Welt](ERSTE-SCHRITTE.md) · [Eigener Server](docs/betrieb-selbst.md) · [Proxmox](docs/betrieb-proxmox.md)
 
 ## Aufbau
 
