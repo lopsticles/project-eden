@@ -1,0 +1,41 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "project-eden"
+version = "1.0.0b1"
+description = "Eine dauerhafte KI-Zivilisation: autonome Bewohner, Generationen, frei wählbare Sprachmodelle."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+# Der Simulationskern kommt bewusst ohne Fremdpakete aus (nur Standardbibliothek).
+dependencies = []
+
+[project.optional-dependencies]
+# Server und Weboberfläche (der Simulationskern selbst braucht keine Fremdpakete)
+server = ["fastapi>=0.110", "uvicorn>=0.29", "websockets>=12"]  # websockets: Live-Verbindung
+dev = ["pytest>=8", "ruff>=0.6", "httpx>=0.27"]
+# Browser-Abnahmetest (tests/test_abnahme_phase3.py); danach: playwright install chromium
+browser = ["playwright>=1.49"]
+
+[project.scripts]
+eden = "eden.__main__:main"
+
+[tool.setuptools.packages.find]
+include = ["eden*"]
+
+[tool.setuptools.package-data]
+"eden.server" = ["web/*", "web/**/*"]  # Weboberfläche wird mitinstalliert
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+markers = ["neue_namen: mit der aktuellen Namensliste statt der alten 25+25 (conftest)"]
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+
+[tool.ruff.lint.flake8-bugbear]
+# FastAPI beschreibt Parameter bewusst über Query(...) als Standardwert.
+extend-immutable-calls = ["fastapi.Query"]

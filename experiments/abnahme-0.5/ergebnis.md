@@ -1,0 +1,62 @@
+# Testlauf Phase 8 – 1080 Tage, Test-Modell
+
+- Laufzeit: 1246 s, Kosten 0 $, 4 Lebensjahre je Simulationsjahr
+- Partnerschaft: {'angenommen': 17}
+- Schwangerschaften: 55, Geburten: 52, Tode: 1
+- Lebend am Ende: 71 (davon Kinder: 52)
+  - Klara (w), 11 Jahre, Eltern (2, 1), lebt, Sättigung 89, Gesundheit 100
+  - Gerda (w), 11 Jahre, Eltern (19, 11), lebt, Sättigung 98, Gesundheit 100
+  - Jakob (m), 11 Jahre, Eltern (12, 17), lebt, Sättigung 98, Gesundheit 100
+  - Bruno (m), 11 Jahre, Eltern (16, 11), lebt, Sättigung 98, Gesundheit 100
+  - Theodora (w), 10 Jahre, Eltern (3, 9), lebt, Sättigung 94, Gesundheit 100
+  - Ida (w), 10 Jahre, Eltern (4, 11), lebt, Sättigung 98, Gesundheit 100
+  - Arnold (m), 10 Jahre, Eltern (18, 17), lebt, Sättigung 98, Gesundheit 100
+  - Lambert (m), 10 Jahre, Eltern (6, 1), lebt, Sättigung 97, Gesundheit 100
+  - Rudolf (m), 9 Jahre, Eltern (19, 11), lebt, Sättigung 98, Gesundheit 100
+  - Brunhild (w), 9 Jahre, Eltern (12, 17), lebt, Sättigung 98, Gesundheit 100
+  - Hermann (m), 9 Jahre, Eltern (3, 9), lebt, Sättigung 73, Gesundheit 100
+  - Sigmund (m), 9 Jahre, Eltern (4, 11), lebt, Sättigung 94, Gesundheit 100
+  - Thankmar (m), 8 Jahre, Eltern (16, 11), lebt, Sättigung 97, Gesundheit 100
+  - Wilburg (w), 8 Jahre, Eltern (6, 1), lebt, Sättigung 73, Gesundheit 100
+  - Swanhild (w), 8 Jahre, Eltern (18, 17), lebt, Sättigung 97, Gesundheit 100
+  - Volkhard (m), 8 Jahre, Eltern (2, 1), lebt, Sättigung 70, Gesundheit 100
+  - Volker (m), 8 Jahre, Eltern (3, 9), lebt, Sättigung 93, Gesundheit 100
+  - Wigand (m), 8 Jahre, Eltern (19, 5), lebt, Sättigung 98, Gesundheit 100
+  - Margarete (w), 7 Jahre, Eltern (12, 17), lebt, Sättigung 98, Gesundheit 100
+  - Adalbert (m), 7 Jahre, Eltern (4, 11), lebt, Sättigung 78, Gesundheit 100
+  - Uta (w), 7 Jahre, Eltern (16, 11), lebt, Sättigung 78, Gesundheit 100
+  - Clementia (w), 7 Jahre, Eltern (18, 17), lebt, Sättigung 93, Gesundheit 100
+  - Egbert (m), 7 Jahre, Eltern (2, 1), lebt, Sättigung 89, Gesundheit 100
+  - Ortwin (m), 6 Jahre, Eltern (12, 17), lebt, Sättigung 98, Gesundheit 100
+  - Lothar (m), 6 Jahre, Eltern (16, 11), lebt, Sättigung 98, Gesundheit 100
+  - Bertold (m), 6 Jahre, Eltern (6, 1), lebt, Sättigung 93, Gesundheit 100
+  - Kunigunde (w), 6 Jahre, Eltern (19, 5), lebt, Sättigung 77, Gesundheit 100
+  - Sophia (w), 6 Jahre, Eltern (4, 11), lebt, Sättigung 77, Gesundheit 100
+  - Ingram (m), 6 Jahre, Eltern (3, 9), lebt, Sättigung 78, Gesundheit 100
+  - Elsbeth (w), 5 Jahre, Eltern (2, 1), lebt, Sättigung 57, Gesundheit 100
+  - Walther (m), 5 Jahre, Eltern (18, 17), lebt, Sättigung 67, Gesundheit 100
+  - Mathilde (w), 5 Jahre, Eltern (12, 17), lebt, Sättigung 51, Gesundheit 100
+  - Kuno (m), 4 Jahre, Eltern (16, 11), lebt, Sättigung 66, Gesundheit 100
+  - Dorothea (w), 4 Jahre, Eltern (19, 5), lebt, Sättigung 68, Gesundheit 100
+  - Petronella (w), 4 Jahre, Eltern (4, 11), lebt, Sättigung 83, Gesundheit 100
+  - Jodokus (m), 4 Jahre, Eltern (6, 1), lebt, Sättigung 50, Gesundheit 100
+  - Gebhard (m), 4 Jahre, Eltern (2, 1), lebt, Sättigung 88, Gesundheit 100
+  - Friederun (w), 3 Jahre, Eltern (12, 17), lebt, Sättigung 83, Gesundheit 100
+  - Veronika (w), 3 Jahre, Eltern (16, 11), lebt, Sättigung 71, Gesundheit 100
+  - Irmgard (w), 3 Jahre, Eltern (19, 5), lebt, Sättigung 68, Gesundheit 100
+  - Adelinde (w), 2 Jahre, Eltern (12, 17), lebt, Sättigung 77, Gesundheit 100
+  - Benedikta (w), 2 Jahre, Eltern (2, 1), lebt, Sättigung 50, Gesundheit 100
+  - Meinhard (m), 2 Jahre, Eltern (4, 11), lebt, Sättigung 74, Gesundheit 100
+  - Isentrud (w), 2 Jahre, Eltern (6, 1), lebt, Sättigung 55, Gesundheit 100
+  - Christina (w), 1 Jahre, Eltern (16, 11), lebt, Sättigung 76, Gesundheit 100
+  - Odilia (w), 1 Jahre, Eltern (19, 5), lebt, Sättigung 79, Gesundheit 100
+  - Walburga (w), 1 Jahre, Eltern (4, 11), lebt, Sättigung 61, Gesundheit 100
+  - Norbert (m), 1 Jahre, Eltern (2, 1), lebt, Sättigung 75, Gesundheit 100
+  - Diepold (m), 1 Jahre, Eltern (12, 17), lebt, Sättigung 67, Gesundheit 100
+  - Engelburg (w), 0 Jahre, Eltern (6, 1), lebt, Sättigung 84, Gesundheit 100
+  - Hiltrud (w), 0 Jahre, Eltern (19, 5), lebt, Sättigung 66, Gesundheit 100
+  - Katharina (w), 0 Jahre, Eltern (16, 11), lebt, Sättigung 60, Gesundheit 100
+- Fertigkeiten der Startbewohner, die gewachsen sind: 46
+- Kinder, die schon mit KI denken: 29; Anfragen je Zweck: {'tagesplan': 7170, 'gespraech': 9694, 'rueckblick': 7170, 'anlass': 105}
+- „noch zu jung“ im Gedächtnis der Kinder: 0
+- Nachspiel: identisch

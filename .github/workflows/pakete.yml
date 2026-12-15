@@ -1,0 +1,146 @@
+# Windows-Pakete (Phase 10.4): zwei Zip-Dateien zum Herunterladen, ohne Python und Git nutzbar.
+#   Eden-<version>-Windows.zip                   Welt + Startseite + Browser-Ansicht 2D/3D
+#   Eden-<version>-Windows-mit-3D-Programm.zip   zusätzlich die 3D-Ansicht als Windows-Programm
+# Bei einem Versions-Tag (v1.0.0 …) kommen beide an eine GitHub-Release; von Hand gestartet
+# (workflow_dispatch) liegen sie nur als Artefakte am Lauf.
+name: Windows-Pakete
+
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+env:
+  GODOT_VERSION: "4.7.2"
+
+jobs:
+  ansicht:
+    name: 3D-Ansicht für Browser und Windows
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Godot und Exportvorlagen aus dem Zwischenspeicher
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/godot
+            ~/.local/share/godot/export_templates
+          key: godot-pakete-${{ env.GODOT_VERSION }}
+
+      - name: Godot ${{ env.GODOT_VERSION }} herunterladen
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          basis="https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}-stable"
+          vorlagen=~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+          mkdir -p ~/godot "$vorlagen"
+          curl -fsSL -o godot.zip "$basis/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q godot.zip -d ~/godot && mv ~/godot/Godot_v*_linux.x86_64 ~/godot/godot
+          curl -fsSL -o vorlagen.tpz "$basis/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+          unzip -q -j vorlagen.tpz 'templates/web_*' 'templates/windows_*x86_64*' -d "$vorlagen"
+          echo "${GODOT_VERSION}.stable" > "$vorlagen/version.txt"
+          rm godot.zip vorlagen.tpz
+          ls -la "$vorlagen"
+
+      - name: Exportieren
+        run: |
+          mkdir -p eden/server/web3d aus/3d
+          ~/godot/godot --headless --path godot --import 2>&1 | tail -20
+          ~/godot/godot --headless --path godot --export-release "Web" ../eden/server/web3d/index.html 2>&1 | tail -30
+          # Windows: ohne rcedit bleiben Symbol und Versionsangaben die von Godot (nur eine Warnung)
+          ~/godot/godot --headless --path godot --export-release "Windows" ../aus/3d/Eden-3D.exe 2>&1 | tail -30
+          test -s eden/server/web3d/index.pck
+          test "$(stat -c %s aus/3d/Eden-3D.exe)" -gt 20000000
+          ls -la eden/server/web3d aus/3d
+
+      - uses: actions/upload-artifact@v4
+        with: { name: web3d, path: eden/server/web3d, retention-days: 3 }
+      - uses: actions/upload-artifact@v4
+        with: { name: programm3d, path: aus/3d, retention-days: 3 }
+
+  windows:
+    name: Eden.exe bauen, prüfen und verpacken
+    needs: ansicht
+    runs-on: windows-latest
+    defaults:
+      run:
+        shell: pwsh
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with: { python-version: "3.12" }
+      - uses: actions/download-artifact@v4
+        with: { name: web3d, path: eden/server/web3d }
+      - uses: actions/download-artifact@v4
+        with: { name: programm3d, path: programm3d }
+
+      - name: Version
+        id: version
+        run: |
+          $v = if ($env:GITHUB_REF_TYPE -eq "tag") { $env:GITHUB_REF_NAME } else { "dev-" + $env:GITHUB_SHA.Substring(0, 7) }
+          "wert=$v" >> $env:GITHUB_OUTPUT
+
+      - name: Eden.exe bauen (PyInstaller)
+        run: |
+          python -m pip install --upgrade pip
+          pip install ".[server]" pyinstaller
+          # eden.__main__ sammelt PyInstaller sonst nicht ein; --paths: auch bei „pip install -e“
+          pyinstaller deploy/windows/eden_start.py --name Eden --onedir --console --noconfirm --paths . `
+            --hidden-import eden.__main__ `
+            --add-data "eden/server/web;eden/server/web" `
+            --add-data "eden/server/web3d;eden/server/web3d" `
+            --collect-submodules eden --collect-submodules uvicorn --collect-submodules websockets
+          Copy-Item deploy/windows/LIESMICH.txt, docs/modelle-einbinden.md, LICENSE, config.example.toml dist/Eden/
+
+      - name: Probelauf der fertigen Eden.exe
+        run: |
+          $p = Start-Process -FilePath dist/Eden/Eden.exe -ArgumentList "start", "--ohne-browser", "--port", "8765" `
+            -WorkingDirectory dist/Eden -PassThru -RedirectStandardOutput aus.txt -RedirectStandardError fehler.txt
+          try {
+            $bereit = $false
+            foreach ($i in 1..30) {
+              Start-Sleep 1
+              try { Invoke-WebRequest http://127.0.0.1:8765/start/ -UseBasicParsing | Out-Null; $bereit = $true; break } catch {}
+            }
+            if (-not $bereit) { throw "Startseite antwortet nicht" }
+            $wahl = '{"welt":"neu","name":"Probe","bewohner":4,"haupt":{"weg":"regeln"},"tage_je_stunde":72}'
+            Invoke-RestMethod -Method Post -Uri http://127.0.0.1:8765/api/start/los -ContentType "application/json" -Body $wahl | Out-Null
+            Start-Sleep 3
+            $status = Invoke-RestMethod http://127.0.0.1:8765/api/status
+            if ($status.name -ne "Probe" -or $status.tick -lt 1) { throw "Welt läuft nicht: $($status | ConvertTo-Json)" }
+            Invoke-WebRequest http://127.0.0.1:8765/3d/ -UseBasicParsing | Out-Null
+            Invoke-WebRequest http://127.0.0.1:8765/2d -UseBasicParsing | Out-Null
+            "Probelauf gut: $($status.zeit)"
+          } finally {
+            Stop-Process -Id $p.Id -Force -ErrorAction SilentlyContinue
+            Start-Sleep 2
+            Get-Content aus.txt, fehler.txt -ErrorAction SilentlyContinue
+          }
+          Remove-Item dist/Eden/data, dist/Eden/config.local.toml, dist/Eden/config.toml -Recurse -Force -ErrorAction SilentlyContinue
+
+      - name: Verpacken
+        run: |
+          $v = "${{ steps.version.outputs.wert }}"
+          Compress-Archive -Path dist/Eden -DestinationPath "Eden-$v-Windows.zip"
+          New-Item -ItemType Directory dist/Eden/3D-Programm | Out-Null
+          Copy-Item programm3d/* dist/Eden/3D-Programm/
+          Compress-Archive -Path dist/Eden -DestinationPath "Eden-$v-Windows-mit-3D-Programm.zip"
+          Get-ChildItem *.zip | Format-Table Name, @{n="MB"; e={[math]::Round($_.Length / 1MB, 1)}}
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Eden-${{ steps.version.outputs.wert }}-Windows
+          path: "*.zip"
+          retention-days: 14
+
+      - name: Release anlegen (nur bei einem Versions-Tag)
+        if: github.ref_type == 'tag'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "$env:GITHUB_REF_NAME" (Get-ChildItem *.zip).FullName --title "PROJECT EDEN $env:GITHUB_REF_NAME" `
+            --notes "Herunterladen, entpacken, Eden.exe doppelklicken. Mit 3D-Programm: die Welt zusätzlich in einem eigenen Fenster. Anleitung: LIESMICH.txt im Paket."

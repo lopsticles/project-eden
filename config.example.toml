@@ -1,0 +1,72 @@
+# Beispiel-Einstellungen. Kopieren nach config.toml (gemeinsame Werte)
+# oder config.local.toml (private Werte wie API-Schlüssel – wird nie eingecheckt).
+
+[welt]
+name = "Eden"
+startwert = 4711      # gleicher Startwert = gleicher Verlauf
+bewohner = 20
+ticks_pro_tag = 24    # ein Tick = eine Simulationsstunde
+lebensjahre_pro_jahr = 4  # so viele Lebensjahre vergehen in einem Simulationsjahr (1, 2, 3, 4, 5, 6, 8 …)
+
+[speicher]
+datenbank = "data/eden.db"
+
+[server]
+# Zugangsschlüssel zum Steuern und Eingreifen im Browser. Nur in config.local.toml eintragen!
+# Ohne Eintrag: lokal kein Schlüssel nötig; mit --host 0.0.0.0 wird beim Start einer erzeugt.
+# schluessel = ""
+# Tempo beim Start, falls noch keins gewählt wurde (danach gilt das zuletzt in der Ansicht gewählte).
+# Mit KI kostet jeder Simulationstag Geld: 1 Tag je Stunde ≈ ein Jahr in 15 Tagen.
+# tage_je_stunde = 1
+# Startseite „/“: "3d" (Standard, sofern die 3D-Ansicht gebaut ist) oder "2d" für schwache Geräte.
+# Beide Ansichten gibt es immer unter /3d/ und /2d.
+# startseite = "3d"
+
+[ki]
+# Modell für Bewohner ohne eigene Zuweisung: "regeln" (keine KI), "test" (Test-Modell ohne Kosten),
+# "openrouter:qwen/qwen3.7-flash", "lokal:qwen3:8b" …
+standard = "regeln"
+budget_usd = 5.0      # Ausgabenlimit je Welt in US-Dollar
+# budget_monat_usd = 10.0  # Dauerbetrieb: höchstens so viel je Kalendermonat (UTC), danach Regeln bis zum Monatswechsel
+# Rückfallmodell: antwortet, wenn das Modell besetzt, nicht erreichbar oder am Limit ist (z. B. ein
+# lokales Modell, dessen Grafikkarte gerade anderweitig gebraucht wird). Ohne: Regeln für diese Entscheidung.
+# rueckfall = "openrouter:qwen/qwen3.7-flash"
+bei_limit_anhalten = true  # Budget/Monatslimit erreicht oder Anbieter meldet Limit (Guthaben, Schlüssel,
+                           # Claude-Abo) → Welt hält an statt ohne KI weiter; mit ▶ fortsetzen
+max_parallel = 20     # gleichzeitige Anfragen
+zeitlimit_s = 60
+warten_s = 5          # so lange wartet die Welt morgens höchstens auf die Pläne
+gespraeche_pro_tag = 1  # Gespräche je Bewohner und Tag (je Gespräch 3 kleine Anfragen)
+anlaesse_pro_tag = 2    # so oft je Tag darf ein Bewohner auf ein Ereignis (Unfall, Tod …) reagieren
+gesellschaft = true     # false = Kontrolllauf: nur arbeiten/aufsuchen/nichts, ohne Anlässe, Habe, Austausch, Versammlungen
+# Das Einzige, was den Bewohnern als Richtung mitgegeben wird ("" = keiner)
+leitsatz = "Überlebe und entwickle dich – und finde den Sinn deines Lebens."
+
+# Anbieter. Schlüssel NUR in config.local.toml eintragen!
+[anbieter.openrouter]
+art = "openrouter"
+# schluessel = "sk-or-…"
+# vorab_denken = false   # „Denkende“ Modelle sonst erst grübeln lassen (teurer, langsamer)
+
+[anbieter.lokal]
+art = "ollama"
+# adresse = "http://proxmox-ki:11434/v1"   # Standard: http://localhost:11434/v1
+# ausweich = "openrouter:qwen/qwen3.7-flash"  # nur für diesen Anbieter; hat Vorrang vor [ki] rueckfall
+# zeitlimit_s = 200                           # eigenes Zeitlimit (lokale Warteschlange kann dauern)
+
+# Claude über das Claude-Abo (Claude Code muss installiert sein) – für EINZELNE Bewohner, nicht
+# als Standard: Das Abo hat Nutzungsgrenzen, die auch für die eigene Arbeit mit Claude gelten.
+# Zuweisen im Profil des Bewohners: "claude:haiku" (oder "claude:sonnet", "claude:opus").
+# [anbieter.claude]
+# art = "claude-abo"
+# max_je_stunde = 30          # mehr Anfragen je Stunde lehnt Eden ab (Bewohner → Regeln)
+# token = "…"                 # aus `claude setup-token`, NUR in config.local.toml
+# heim = "data/claude-heim"   # eigenes Verzeichnis für Claude Code, getrennt von deiner Anmeldung
+
+# Beliebiger weiterer OpenAI-kompatibler Dienst (Preis in $ je Million Tokens):
+# [anbieter.meiner]
+# art = "openai"
+# adresse = "http://…/v1"
+# schluessel = "…"
+# preis_ein = 0.10
+# preis_aus = 0.40

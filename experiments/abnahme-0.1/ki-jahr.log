@@ -1,0 +1,29 @@
+Fri Nov 27 10:47:30 PM CET 2026
+Die Welt Eden ist erschaffen: 20 Bewohner, Startwert 4711.
+Gespeichert unter ki.db. Weiter mit: eden lauf --tage 30
+Eden: Tag 1 · Frühling · Jahr 1 · 00:00 → läuft 2160 Stunden …
+  KI aktiv: openrouter:qwen/qwen3.7-flash · Budget 0.0000 $ von 5.00 $ verbraucht
+  KI: bisher 0.2379 $ von 5.00 $ verbraucht
+  … 1788 frühere Ereignisse (alle mit --alle)
+  Tag 90 · Frühling · Jahr 1 · 21:00 | Alrik hat Hunger.
+  Tag 90 · Frühling · Jahr 1 · 23:00 | Wolfram und Liesel reden. Wolfram: „Liesel, du kannst mir deine Ausreden sparen; während ich hier um mein Leben kämpfe, siehst du nur zu. Ich hab keine Zeit für Leute, die Faulheit mit Tatkraft verwechseln.“ – Liesel: „Sein Gerede wärmt die Hände nicht. Wenn er so viel Energie hat, soll er endlich loslegen, statt mir Vorwürfe zu machen.“
+  Tag 90 · Frühling · Jahr 1 · 23:00 | Cedric hat Hunger.
+Eden jetzt: Tag 91 · Sommer · Jahr 1 · 00:00 · 2160 Stunden simuliert · gespeichert
+Tag 91 · Sommer · Jahr 1 · 00:00 | Eine Dürre bricht aus (Stärke 70%, 60 Tage).
+Eden: Tag 91 · Sommer · Jahr 1 · 00:00 → läuft 6480 Stunden …
+  KI aktiv: openrouter:qwen/qwen3.7-flash · Budget 0.2379 $ von 5.00 $ verbraucht
+  KI: bisher 0.9618 $ von 5.00 $ verbraucht
+  … 5552 frühere Ereignisse (alle mit --alle)
+  Tag 360 · Winter · Jahr 1 · 23:00 | Dietrich und Liesel reden. Dietrich: „Halt dich von meinem Holz fern, Liesel. Ich lass mich nicht von deiner Arroganz erpressen und du bekommst keinen Splint.“ – Liesel: „Dein Geschrei bringt nur kalte Luft. Mein Holz ist sicher, solange du es nicht brauchst.“
+  Tag 360 · Winter · Jahr 1 · 23:00 | Otto und Wolfram reden. Otto: „Wolfram, pass auf dein Holz auf. Ich mag dich nicht, aber solange du mich in Ruhe lässt und nichts anmeinem Lager anfassen, ist uns beiden gedient.“ – Wolfram: „Pass auf dein Holz auf, Otto. Ich hab' keine Zeit für deinen Unsinn, solange ich hier arbeite.“
+  Tag 360 · Winter · Jahr 1 · 23:00 | Bernhard hat Hunger.
+Eden jetzt: Tag 1 · Frühling · Jahr 2 · 00:00 · 6480 Stunden simuliert · gespeichert
+Standardmodell: openrouter:qwen/qwen3.7-flash
+Budget:         0.9618 $ von 5.00 $ ausgegeben (noch 4.0382 $)
+Anbieter:
+  lokal        ollama      
+  openrouter   openrouter  Schlüssel eingetragen
+  test         test        
+Anfragen:       22.089 (50 fehlgeschlagen), 22.350.866 Tokens hinein, 2.240.929 heraus
+exit 0
+Sat Nov 28 12:34:57 AM CET 2026

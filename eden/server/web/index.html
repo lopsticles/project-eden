@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PROJECT EDEN</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="stil.css">
+</head>
+<body>
+  <header class="leiste">
+    <div class="marke"><svg viewBox="0 0 42 46" width="36" height="40" aria-hidden="true">
+      <path d="M21 2 39 13v20L21 44 3 33V13Z" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      <path d="M21 37V19m0 11L11 20m10 7 11-11" fill="none" stroke="currentColor" stroke-width="2"/>
+      <path d="M21 8q-8 9 0 13 8-4 0-13M9 16q0 11 8 10-1-8-8-10m24-3q-10 2-9 11 9 0 9-11" fill="currentColor"/>
+    </svg><div>EDEN<small>Dorfchronik</small></div></div>
+    <div class="feld zeit">
+      <span id="tageszeit-symbol" aria-hidden="true">☀</span>
+      <span id="datum">–</span>
+      <span id="uhr" class="leise">–</span>
+      <span id="wetter"></span>
+    </div>
+    <div class="feld" title="Lebende Bewohner"><span aria-hidden="true">👥</span> <span id="bevoelkerung">–</span></div>
+    <div class="feld vorraete">
+      <span title="Nahrung im Lager">🍞 <b id="nahrung">–</b></span>
+      <span title="Holz im Lager">🪵 <b id="holz">–</b></span>
+      <span title="Stein im Lager">🪨 <b id="stein">–</b></span>
+    </div>
+    <div class="feld" id="lage" hidden></div>
+    <button class="feld ki-kosten" id="ki-kosten" hidden title="KI-Kosten – Einzelheiten im Reiter „KI“"></button>
+    <a class="feld" id="zu-3d" href="3d/" hidden title="Zur 3D-Ansicht (braucht WebGL 2 und etwas mehr Rechenleistung)">🧊 3D</a>
+    <div class="feld lauf">
+      <button id="knopf-lauf" class="steuerknopf" title="Pause / Weiter (Leertaste)">⏸</button>
+      <button id="langsamer" class="steuerknopf" title="Langsamer">−</button>
+      <span id="laufstatus" title="Simulierte Stunden pro Sekunde">–</span>
+      <button id="schneller" class="steuerknopf" title="Schneller">+</button>
+      <button id="schloss" class="steuerknopf" title="Zugangsschlüssel">🔒</button>
+      <span id="verbindung" class="punkt" title="Verbindung"></span>
+    </div>
+  </header>
+
+  <main>
+    <aside class="tafel links">
+      <!-- Ansicht 1: Liste aller Bewohner -->
+      <div id="liste-ansicht">
+        <h2>Bewohner <span class="leise" id="liste-zahl"></span></h2>
+        <div class="sortierung">
+          <input type="search" id="suche" placeholder="Name suchen" aria-label="Bewohner suchen">
+          <select id="sortierung" aria-label="Sortieren nach">
+            <option value="name">Name</option>
+            <option value="alter">Alter</option>
+            <option value="gesundheit">Gesundheit</option>
+            <option value="taetigkeit">Tätigkeit</option>
+          </select>
+        </div>
+        <ul id="bewohnerliste"></ul>
+        <p id="kein-treffer" class="leise" hidden>Niemand mit diesem Namen.</p>
+      </div>
+
+      <!-- Ansicht 2: Profil eines Bewohners -->
+      <div id="profil-ansicht" hidden>
+        <h2><button id="zurueck" class="knopf-klein" title="Zur Liste">←</button> Profil</h2>
+        <div class="kopf">
+          <div class="figur" id="profil-farbe"></div>
+          <div>
+            <div class="name" id="profil-name"></div>
+            <div class="leise" id="profil-unterzeile"></div>
+          </div>
+        </div>
+        <div class="zeile"><span class="leise">Tätigkeit</span> <span id="profil-taetigkeit"></span></div>
+        <div class="zeile"><span class="leise">Zustand</span> <span id="profil-zustand"></span></div>
+        <div class="zeile"><span class="leise">Habe</span> <span id="profil-habe"></span></div>
+        <div class="zeile"><span class="leise">Schläft</span> <span id="profil-schlafplatz"></span></div>
+        <div class="zeile" id="profil-amt-zeile" hidden><span class="leise">Amt</span> <span id="profil-amt"></span></div>
+        <div class="zeile" id="profil-ansehen-zeile" hidden title="So spürt er selbst, wie das Dorf ihn sieht – Mittel aus Zuneigung und Vertrauen der anderen (−1 bis +1)"><span class="leise">Ansehen</span> <span id="profil-ansehen"></span></div>
+        <div id="profil-beduerfnisse"></div>
+
+        <div id="profil-denken-bereich">
+          <details class="abschnitt" data-abschnitt="profil-denken" open><summary><h3>Denken</h3></summary>
+            <div id="profil-denken"></div>
+          </details>
+        </div>
+
+        <details class="abschnitt" data-abschnitt="profil-familie" open><summary><h3>Familie</h3></summary>
+          <div id="profil-familie"></div>
+        </details>
+
+        <div id="profil-fertigkeiten-bereich">
+          <details class="abschnitt" data-abschnitt="profil-fertigkeiten" open><summary><h3>Fertigkeiten</h3></summary>
+            <div id="profil-fertigkeiten"></div>
+          </details>
+        </div>
+
+        <details class="abschnitt" data-abschnitt="profil-persoenlichkeit" open><summary><h3>Persönlichkeit</h3></summary>
+          <div id="profil-persoenlichkeit"></div>
+        </details>
+
+        <details class="abschnitt" data-abschnitt="profil-koerper" open><summary><h3>Körper und Herkunft</h3></summary>
+          <div class="zeile"><span class="leise">Konstitution</span> <span id="profil-konstitution"></span></div>
+          <div class="zeile"><span class="leise">Krankheit</span> <span id="profil-krankheit"></span></div>
+          <div class="zeile"><span class="leise">Geboren</span> <span id="profil-geboren"></span></div>
+          <div class="zeile" id="profil-tod-zeile" hidden><span class="leise">Gestorben</span> <span id="profil-tod"></span></div>
+        </details>
+
+        <details class="abschnitt" data-abschnitt="profil-modell" open><summary><h3>Sprachmodell</h3></summary>
+          <div class="zeile"><span class="leise">Denkt mit</span> <span id="profil-modell"></span></div>
+          <div class="zeile"><span class="leise">Bisher</span> <span id="profil-ki-kosten"></span></div>
+          <form id="modell-form" class="modell-wahl">
+            <input id="modell-eingabe" list="modell-vorschlaege" placeholder="Standardmodell" autocomplete="off"
+                   aria-label="Modell für diesen Bewohner">
+            <button class="knopf-klein" title="Modell übernehmen (gilt ab der nächsten Anfrage)">Übernehmen</button>
+          </form>
+          <datalist id="modell-vorschlaege"></datalist>
+          <p class="fehler" id="modell-fehler" hidden></p>
+        </details>
+
+        <details class="abschnitt" data-abschnitt="profil-erlebnisse" open><summary><h3>Erlebnisse</h3></summary>
+          <ol id="profil-ereignisse" class="ereignisliste"></ol>
+        </details>
+      </div>
+    </aside>
+
+    <section class="karte-rahmen">
+      <canvas id="karte" aria-label="Karte der Welt"></canvas>
+      <div id="tooltip" hidden></div>
+      <div class="karten-kopf"><b id="weltname">Eden</b><span id="karten-status">Verbinde …</span></div>
+      <div class="karten-knopfe" role="group" aria-label="Kartenausschnitt">
+        <button id="nah" title="Vergrößern" aria-label="Vergrößern">+</button>
+        <button id="fern" title="Verkleinern" aria-label="Verkleinern">−</button>
+        <button id="alles" title="Ganze Karte" aria-label="Ganze Karte">⛶</button>
+      </div>
+      <div class="karten-orte" role="group" aria-label="Kartenorte">
+        <button id="dorf" title="Dorf und Bewohner ins Bild holen">⌂ &nbsp; Dorf</button>
+        <button id="ostufer" title="Brücken und rechtes Flussufer zeigen">≈ &nbsp; Ostufer</button>
+      </div>
+    </section>
+
+    <aside class="tafel rechts">
+      <div id="dorfleben">
+        <h2>Im Dorf</h2>
+        <div id="aktivitaeten"></div>
+      </div>
+      <div class="reiter" role="tablist">
+        <button role="tab" id="reiter-ereignisse" aria-selected="true">Ereignisse</button>
+        <button role="tab" id="reiter-statistik" aria-selected="false">Statistik</button>
+        <button role="tab" id="reiter-gesellschaft" aria-selected="false">Gesellschaft</button>
+        <button role="tab" id="reiter-ki" aria-selected="false">KI</button>
+      </div>
+      <div id="ansicht-ereignisse" role="tabpanel">
+        <details id="rueckblick">
+          <summary>Was ist passiert?</summary>
+          <select id="zeitraum" aria-label="Zeitraum für den Rückblick">
+            <option value="1">Seit gestern</option><option value="7" selected>7 Tage</option>
+            <option value="30">30 Tage</option><option value="240">240 Tage</option>
+          </select>
+          <p id="bilanz"></p><ol class="ereignisliste" id="szenen"></ol>
+        </details>
+        <select id="filter" aria-label="Ereignisse filtern"></select>
+        <label class="schalter"><input type="checkbox" id="nur-auswahl"> nur ausgewählter Bewohner</label>
+        <ol id="ereignisse" class="ereignisliste"></ol>
+        <button id="aeltere" class="knopf">Ältere laden</button>
+      </div>
+      <div id="ansicht-gesellschaft" role="tabpanel" hidden>
+        <section id="vergleich" hidden>
+          <h3>Zwei Perspektiven</h3>
+          <div class="paarwahl">
+            <select id="person-a" aria-label="Erste Person"></select>
+            <span>↔</span>
+            <select id="person-b" aria-label="Zweite Person"></select>
+          </div>
+          <div id="stimmen"></div>
+        </section>
+        <div id="gesellschaft"></div>
+      </div>
+      <div id="ansicht-ki" role="tabpanel" hidden>
+        <form id="budget-form" class="budget-wahl" title="Gilt sofort und bleibt nach einem Neustart">
+          <label>Budget gesamt <span><input id="budget-gesamt" type="number" min="0" step="1" inputmode="decimal"> $</span></label>
+          <label>je Monat <span><input id="budget-monat" type="number" min="0" step="1" inputmode="decimal" placeholder="kein Limit"> $</span></label>
+          <button class="knopf-klein">Budget übernehmen</button>
+          <p class="fehler" id="budget-fehler" hidden></p>
+        </form>
+        <div id="ki"></div>
+      </div>
+      <div id="ansicht-statistik" role="tabpanel" hidden>
+        <div class="statistik-kopf">
+          <span class="leise" id="statistik-hinweis"></span>
+          <button id="statistik-tabelle" class="knopf-klein">Tabelle</button>
+        </div>
+        <div id="statistik"></div>
+      </div>
+    </aside>
+  </main>
+
+  <footer class="godmode">
+    <span class="godmode-titel">Eingriffe</span>
+    <button class="eingriff" data-art="duerre"><span class="symbol">☀</span>Trockenheit</button>
+    <button class="eingriff" data-art="regen"><span class="symbol">🌧</span>Regen</button>
+    <button class="eingriff" data-art="seuche"><span class="symbol">✚</span>Krankheit</button>
+    <button class="eingriff" data-art="vorrat"><span class="symbol">📦</span>Neue Ressourcen</button>
+  </footer>
+
+  <dialog id="eingriff-dialog">
+    <form method="dialog" id="eingriff-form">
+      <h2 id="eingriff-titel"></h2>
+      <p class="leise" id="eingriff-text"></p>
+      <div id="eingriff-felder"></div>
+      <p class="fehler" id="eingriff-fehler" hidden></p>
+      <div class="dialog-knoepfe">
+        <button value="abbrechen" class="knopf">Abbrechen</button>
+        <button value="ausfuehren" class="knopf gold" id="eingriff-ausfuehren">Auslösen</button>
+      </div>
+    </form>
+  </dialog>
+
+  <dialog id="schluessel-dialog">
+    <form method="dialog">
+      <h2>Zugangsschlüssel</h2>
+      <p class="leise">Zum Steuern und Eingreifen ist ein Schlüssel nötig. Er wird beim Start von
+        <code>eden server</code> angezeigt. Zuschauen geht auch ohne.</p>
+      <input id="schluessel-eingabe" type="password" autocomplete="current-password" placeholder="Schlüssel">
+      <p class="fehler" id="schluessel-fehler" hidden>Dieser Schlüssel stimmt nicht.</p>
+      <div class="dialog-knoepfe">
+        <button value="abbrechen" class="knopf">Abbrechen</button>
+        <button value="ok" class="knopf gold">Freischalten</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div id="meldung" hidden></div>
+
+  <script type="module" src="app.js"></script>
+</body>
+</html>

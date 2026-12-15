@@ -1,0 +1,19 @@
+# Tägliche Sicherung der Welt – siehe docs/betrieb-proxmox.md
+# Installieren (zusammen mit eden-sicherung.timer):
+#   cp deploy/eden-sicherung.* /etc/systemd/system/ && systemctl daemon-reload
+#   systemctl enable --now eden-sicherung.timer
+# Liste:  ls /opt/eden/project-eden/data/sicherung
+[Unit]
+Description=PROJECT EDEN – Sicherung der Welt
+
+[Service]
+Type=oneshot
+User=eden
+Group=eden
+WorkingDirectory=/opt/eden/project-eden
+ExecStart=/opt/eden/project-eden/.venv/bin/eden sichern --behalten 14
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+ReadWritePaths=/opt/eden/project-eden/data

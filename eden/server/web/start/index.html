@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>PROJECT EDEN – Start</title>
+  <link rel="icon" href="favicon.svg">
+  <link rel="stylesheet" href="start.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1>PROJECT EDEN</h1>
+    <p class="leise">Ein Dorf, dessen Bewohner selbst denken. Richte eine Welt ein und starte sie.</p>
+  </header>
+
+  <section id="laeuft" class="karte hinweis" hidden>
+    <p>Es läuft gerade: <b id="laeuft-name"></b> <span id="laeuft-zeit" class="leise"></span></p>
+    <div class="knoepfe">
+      <a class="knopf haupt" href="/">Zur Welt</a>
+      <button id="programm" class="knopf" hidden>Im 3D-Programm ansehen</button>
+      <button id="anhalten" class="knopf">Anhalten und neu wählen</button>
+    </div>
+  </section>
+
+  <form id="formular">
+    <section class="karte">
+      <h2><span class="nr">1</span> Welt</h2>
+      <div id="welten" class="wahl-liste"></div>
+      <div id="neu-felder" class="felder">
+        <label>Name <input id="name" value="Eden" maxlength="40"></label>
+        <label>Bewohner <span class="zeile"><input id="bewohner" type="range" min="4" max="30" value="12">
+          <b id="bewohner-zahl">12</b></span></label>
+        <label>Startwert <span class="zeile"><input id="startwert" type="number" min="1" max="99999">
+          <button type="button" id="wuerfeln" class="knopf klein" title="neuen Startwert würfeln">🎲</button></span>
+          <small class="leise">Gleicher Startwert = gleiche Landschaft und gleiche Bewohner.</small></label>
+      </div>
+    </section>
+
+    <section class="karte">
+      <h2><span class="nr">2</span> Wer denkt für die Bewohner?</h2>
+      <div class="kacheln" id="haupt-weg">
+        <label class="kachel"><input type="radio" name="weg" value="regeln">
+          <b>Ohne KI</b><span>Feste Regeln. Kostet nichts, sofort startklar.</span></label>
+        <label class="kachel"><input type="radio" name="weg" value="lokal">
+          <b>Auf diesem PC</b><span>Ollama oder LM Studio. Kostenlos, braucht eine Grafikkarte.</span></label>
+        <label class="kachel"><input type="radio" name="weg" value="openrouter">
+          <b>Über das Internet</b><span>OpenRouter. Viele Modelle, kostet je nach Modell etwas.</span></label>
+      </div>
+
+      <div id="lokal-felder" class="felder" hidden>
+        <p id="lokal-suche" class="leise">Suche lokale Modelle …</p>
+        <label>Modell <select id="lokal-modell"></select></label>
+        <details>
+          <summary>Modell läuft auf einem anderen Rechner?</summary>
+          <label>Adresse <span class="zeile"><input id="lokal-adresse" placeholder="z. B. 192.168.1.20:11434">
+            <button type="button" id="lokal-suchen" class="knopf klein">Suchen</button></span></label>
+          <label>Kennwort (falls nötig) <input id="lokal-schluessel" type="password" autocomplete="off"></label>
+        </details>
+        <p class="leise klein" id="lokal-hilfe" hidden>Kein lokales Modell gefunden. So geht es: <b>Ollama</b>
+          von ollama.com installieren, dann in der Eingabeaufforderung <code>ollama pull qwen3:8b</code> –
+          und hier „Erneut suchen“. Ausführlich: docs/modelle-einbinden.md</p>
+        <button type="button" id="lokal-erneut" class="knopf klein">Erneut suchen</button>
+      </div>
+
+      <div id="openrouter-felder" class="felder" hidden>
+        <label>Schlüssel <input id="or-schluessel" type="password" autocomplete="off" placeholder="sk-or-…">
+          <small class="leise">Von openrouter.ai → Keys. Wird nur auf diesem PC gespeichert.</small></label>
+        <label>Modell <input id="or-modell" list="or-vorschlaege" value="qwen/qwen3.7-flash">
+          <datalist id="or-vorschlaege"></datalist>
+          <small class="leise">qwen/qwen3.7-flash ist günstig und in Eden erprobt.</small></label>
+        <label>Höchstens je Monat (US-Dollar) <input id="monatslimit" type="number" min="0" step="1" value="10">
+          <small class="leise">Ist es erreicht, leben die Bewohner bis zum Monatsende nach Regeln.</small></label>
+      </div>
+
+      <div class="test" id="test-zeile" hidden>
+        <button type="button" id="testen" class="knopf klein">Modell testen</button>
+        <span id="test-ergebnis" class="leise"></span>
+      </div>
+    </section>
+
+    <section class="karte" id="rueckfall-karte" hidden>
+      <h2><span class="nr">3</span> Wenn das Modell ausfällt</h2>
+      <p class="leise">Ist das Modell besetzt, nicht erreichbar oder am Limit, antwortet für diese eine
+        Entscheidung ein Rückfallmodell – sonst gelten feste Regeln.</p>
+      <label>Rückfallmodell <select id="rueckfall"></select></label>
+      <label id="rueckfall-or-feld" hidden>OpenRouter-Modell für den Rückfall
+        <input id="rueckfall-or-modell" list="or-vorschlaege" value="qwen/qwen3.7-flash"></label>
+    </section>
+
+    <section class="karte">
+      <h2><span class="nr" id="tempo-nr">4</span> Tempo</h2>
+      <label>Simulationstage je echter Stunde <select id="tempo">
+        <option value="1">1 Tag je Stunde – ein Jahr in 15 Tagen</option>
+        <option value="3">3 Tage je Stunde – ein Jahr in 5 Tagen</option>
+        <option value="6">6 Tage je Stunde</option>
+        <option value="12">12 Tage je Stunde</option>
+        <option value="24">24 Tage je Stunde – ein Jahr in 15 Stunden</option>
+        <option value="72">72 Tage je Stunde</option>
+      </select></label>
+      <p class="leise klein" id="tempo-hinweis"></p>
+    </section>
+
+    <div class="start">
+      <button id="los" class="knopf haupt gross" type="submit">Welt starten</button>
+      <p id="meldung" class="meldung" hidden></p>
+    </div>
+  </form>
+</main>
+<script type="module" src="start.js"></script>
+</body>
+</html>

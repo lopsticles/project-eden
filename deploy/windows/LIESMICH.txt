@@ -1,0 +1,22 @@
+PROJECT EDEN
+============
+
+Starten: Doppelklick auf Eden.exe.
+Es öffnet sich ein schwarzes Fenster (offen lassen – das ist Eden) und der Browser mit der
+Startseite. Dort eine Welt anlegen, wählen, wer für die Bewohner denkt, und "Welt starten".
+
+Beenden: das schwarze Fenster schließen. Die Welt wird gespeichert und läuft beim nächsten
+Start dort weiter, wo sie war.
+
+Fragt Windows beim ersten Start ("Der Computer wurde durch Windows geschützt"):
+"Weitere Informationen" -> "Trotzdem ausführen". Eden ist nicht von Microsoft signiert.
+Fragt die Firewall: "Abbrechen" genügt – Eden ist nur auf diesem PC erreichbar.
+
+Sprachmodelle (Ollama, LM Studio, OpenRouter): siehe Startseite und
+modelle-einbinden.md im Paket
+
+Was wo liegt (neben Eden.exe):
+  data\            deine Welten
+  config.toml      Einstellungen (schreibt die Startseite)
+  config.local.toml  Schlüssel – nie weitergeben
+  3D-Programm\     nur im Paket "mit 3D-Programm": die Welt in einem eigenen Fenster

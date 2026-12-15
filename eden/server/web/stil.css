@@ -1,0 +1,489 @@
+:root {
+  --grund: #0c1b19;
+  --tafel: #142824;
+  --rand: #314841;
+  --gold: #e6be79;
+  --gold-hell: #ffe1a1;
+  --text: #f2eee0;
+  --leise: #abbfb4;
+  --gut: #87cda1;
+  --mittel: #e0b040;
+  --schlecht: #ed9276;
+  --schrift: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif;
+  --titel: Georgia, "Times New Roman", serif;
+}
+
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html, body {
+  margin: 0;
+  height: 100%;
+  background: var(--grund);
+  color: var(--text);
+  font: 14px/1.4 var(--schrift);
+}
+
+body {
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  height: 100vh;
+  height: 100dvh;
+}
+
+.leise { color: var(--leise); }
+
+/* --- Obere Leiste ------------------------------------------------------------------- */
+
+.leiste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  padding: 8px 12px;
+  background: #11241f;
+  border-bottom: 1px solid var(--rand);
+}
+
+.feld {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 5px 12px;
+  background: var(--tafel);
+  border: 1px solid var(--rand);
+  border-radius: 6px;
+  white-space: nowrap;
+}
+
+.feld.zeit { font-family: var(--titel); font-size: 16px; }
+.feld.zeit #tageszeit-symbol { color: var(--gold); }
+.feld.vorraete { gap: 16px; }
+.feld.lauf { margin-left: auto; }
+#lage { color: #ffb37a; border-color: #8a4a22; }
+
+.punkt {
+  width: 10px; height: 10px; border-radius: 50%;
+  background: var(--schlecht);
+  box-shadow: 0 0 6px currentColor;
+}
+.punkt.verbunden { background: var(--gut); }
+
+.steuerknopf {
+  background: #1c3530; color: var(--text);
+  border: 1px solid var(--rand); border-radius: 4px;
+  min-width: 32px; height: 32px; padding: 0 6px;
+  font-size: 14px; cursor: pointer;
+}
+.steuerknopf:hover:not(:disabled) { border-color: var(--gold); color: var(--gold-hell); }
+.steuerknopf:disabled { opacity: 0.4; cursor: default; }
+#laufstatus { min-width: 120px; text-align: center; }
+#schloss.offen { border-color: var(--gold); }
+
+/* --- Hauptbereich ------------------------------------------------------------------- */
+
+main {
+  display: grid;
+  grid-template-columns: clamp(240px, 20vw, 320px) minmax(0, 1fr) clamp(315px, 25vw, 430px);
+  gap: 12px;
+  padding: 14px;
+  min-height: 0;
+}
+
+.tafel {
+  background: var(--tafel);
+  border: 1px solid var(--rand);
+  border-radius: 8px;
+  padding: 17px 15px;
+  overflow: auto;
+  min-height: 0;
+}
+
+.tafel h2 {
+  margin: 0 0 10px;
+  font: 500 23px var(--titel);
+  color: var(--gold);
+  border-bottom: 1px solid var(--rand);
+  padding-bottom: 6px;
+}
+
+.karte-rahmen {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  border: 1px solid var(--rand);
+  border-radius: 8px;
+  overflow: hidden;
+  background: #112722;
+}
+
+#karte { display: block; cursor: grab; touch-action: none; }
+
+#tooltip {
+  position: absolute;
+  pointer-events: none;
+  padding: 4px 8px;
+  background: rgba(12, 27, 25, 0.92);
+  border: 1px solid var(--gold);
+  border-radius: 4px;
+  font-size: 12px;
+  white-space: nowrap;
+}
+
+/* --- Bewohnerliste und Profil -------------------------------------------------------- */
+
+.tafel h3 {
+  margin: 16px 0 6px;
+  font: 600 16px var(--titel);
+  color: var(--gold);
+  letter-spacing: 0.03em;
+}
+
+.sortierung { font-size: 12px; color: var(--leise); margin-bottom: 8px; }
+select, .knopf, .knopf-klein {
+  background: #1c3530; color: var(--text);
+  border: 1px solid var(--rand); border-radius: 4px;
+  font: inherit; font-size: 12px; padding: 2px 6px;
+}
+.knopf { display: block; width: 100%; margin-top: 10px; padding: 6px; cursor: pointer; }
+.knopf:hover, .knopf-klein:hover { border-color: var(--gold); color: var(--gold-hell); }
+.knopf-klein { cursor: pointer; padding: 0 7px; margin-right: 4px; }
+
+#bewohnerliste { list-style: none; margin: 0; padding: 0; }
+#bewohnerliste li {
+  display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 8px; align-items: center;
+  padding: 9px 3px; border-bottom: 1px solid rgba(63, 94, 82, 0.4);
+  cursor: pointer; border-radius: 4px;
+}
+#bewohnerliste li:hover { background: rgba(151, 204, 172, 0.08); }
+#bewohnerliste .punkt-farbe { width: 31px; height: 31px; border-radius: 50%; display: grid; place-items: center;
+  font: bold 16px var(--titel); background: color-mix(in srgb, var(--farbe) 20%, var(--grund));
+  border: 1px solid color-mix(in srgb, var(--farbe) 60%, var(--grund)); color: color-mix(in srgb, var(--farbe), white); }
+#bewohnerliste .unter { display: block; font-size: 12px; color: var(--leise); }
+#bewohnerliste .mini { width: 36px; }
+#bewohnerliste li.tot { opacity: 0.5; }
+
+/* --- Bewohner-Auswahl --------------------------------------------------------------- */
+
+.kopf { display: flex; gap: 10px; align-items: center; margin-bottom: 10px; }
+.figur {
+  width: 34px; height: 34px; border-radius: 50%;
+  border: 2px solid var(--gold);
+  box-shadow: 0 0 8px rgba(151, 204, 172, 0.5);
+}
+.name { font: 600 17px var(--titel); }
+.zeile { display: flex; justify-content: space-between; gap: 8px; margin: 4px 0; }
+
+.bedarf { margin: 8px 0 0; }
+.bedarf .beschriftung { display: flex; justify-content: space-between; font-size: 12px; }
+.balken { height: 7px; background: #2f4840; border-radius: 4px; overflow: hidden; }
+.balken > div { height: 100%; border-radius: 4px; transition: width 0.3s; }
+
+/* --- Ereignisse --------------------------------------------------------------------- */
+
+.schalter { display: block; font-size: 12px; color: var(--leise); margin-bottom: 6px; cursor: pointer; }
+
+#rueckblick { padding: 9px 10px; background: #19332c; border-radius: 8px; margin: 8px 0; }
+#rueckblick summary { color: var(--gold-hell); cursor: pointer; }
+#rueckblick select { margin-top: 8px; }
+#bilanz { white-space: pre-line; font-size: 13px; line-height: 1.5; }
+#szenen { max-height: 36vh; overflow-y: auto; }
+.ereignisliste { list-style: none; margin: 0; padding: 0; }
+.ereignisliste li {
+  padding: 12px 4px 12px 18px;
+  border-bottom: 1px solid rgba(63, 94, 82, 0.5);
+  font-size: 13px;
+  border-radius: 4px;
+}
+.ereignisliste li.klickbar { cursor: pointer; }
+.ereignisliste li.klickbar:hover { background: rgba(151, 204, 172, 0.08); }
+.ereignisliste .wann { display: block; font-size: 12px; color: var(--leise); }
+.ereignisliste li.art-tod { color: #f0a090; }
+.ereignisliste .beziehung-aenderung { font-size: 12px; color: var(--leise); margin-top: 2px; }
+.ereignisliste .beziehung-aenderung .gut { color: var(--gut); }
+.ereignisliste .beziehung-aenderung .schlecht { color: var(--schlecht); }
+.ereignisliste li.art-eingriff, .ereignisliste li.art-lage { color: var(--gold-hell); }
+.ereignisliste li.art-unfall, .ereignisliste li.art-krankheit { color: #cfe3a8; }
+.ereignisliste li.art-gespraech { color: #d6e4f5; }
+.ereignisliste li.art-ziel { color: #f0dfb0; }
+
+/* Denken (Profil) und KI-Reiter */
+.gedanke { margin: 6px 0 8px; padding: 6px 10px; border-left: 3px solid var(--gold); font-style: italic; }
+.rueckblick { margin: 6px 0; font-size: 0.92em; }
+.rueckblick p { margin: 6px 0; }
+.unterkopf { margin-top: 8px; }
+.beziehungen { list-style: none; margin: 4px 0; padding: 0; }
+.beziehungen li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 2px 8px; padding: 3px 0; cursor: pointer; }
+.beziehungen li:hover { color: var(--gold); }
+.beziehungen .werte { font-variant-numeric: tabular-nums; }
+.beziehungen .plus { color: var(--gut); }
+.beziehungen .minus { color: var(--schlecht); }
+.beziehungen .notiz { flex-basis: 100%; font-size: 0.85em; opacity: 0.7; }
+.modell-wahl { display: flex; gap: 6px; margin: 6px 0; }
+.modell-wahl input {
+  flex: 1; min-width: 0; padding: 4px 6px;
+  background: #0c1b19; color: var(--text);
+  border: 1px solid var(--rand); border-radius: 4px; font: inherit; font-size: 12px;
+}
+#profil-modell { overflow-wrap: anywhere; text-align: right; }
+.budget-wahl { display: grid; gap: 6px; margin: 0 0 12px; }
+.budget-wahl label { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.budget-wahl input {
+  width: 90px; padding: 3px 6px; text-align: right;
+  background: #0c1b19; color: var(--text);
+  border: 1px solid var(--rand); border-radius: 4px; font: inherit; font-size: 12px;
+}
+.budget-wahl button { justify-self: end; }
+.ki-kosten { cursor: pointer; font: inherit; color: inherit; background: none; border: none; }
+.tooltip-gedanke { font-style: italic; opacity: 0.85; max-width: 260px; white-space: normal; }
+.klein { font-size: 0.85em; }
+.modell-namen { margin: -2px 0 8px; }
+.ereignisliste .leer { color: var(--leise); font-style: italic; border: 0; }
+
+/* --- Reiter und Statistik ------------------------------------------------------------ */
+
+.reiter { display: flex; gap: 0; border-bottom: 1px solid var(--rand); margin-bottom: 10px; }
+.reiter button {
+  background: none; border: 0; border-bottom: 2px solid transparent;
+  color: var(--leise); font: 600 12px var(--schrift); padding: 4px 5px 6px; white-space: nowrap; cursor: pointer;
+}
+.reiter button[aria-selected="true"] { color: var(--gold); border-bottom-color: var(--gold); }
+
+.statistik-kopf { display: flex; justify-content: space-between; align-items: center; font-size: 11px; margin-bottom: 4px; }
+.diagramm { position: relative; margin: 0 0 12px; }
+.diagramm figcaption { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px; font-size: 12px; margin-bottom: 2px; }
+.diagramm-titel { color: var(--text); font-weight: 600; }
+.legende { display: flex; gap: 10px; color: var(--leise); }
+.legende i, .diagramm-tip i { display: inline-block; width: 12px; height: 2px; margin-right: 4px; vertical-align: middle; border-radius: 1px; }
+.diagramm svg { display: block; touch-action: none; }
+.diagramm .gitter { stroke: rgba(168, 152, 124, 0.18); stroke-width: 1; }
+.diagramm .achse { fill: var(--leise); font-size: 10px; }
+.diagramm .winter { fill: rgba(200, 220, 255, 0.05); }
+.diagramm .reihe { fill: none; stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+.diagramm .eingriff-linie { stroke: var(--gold); stroke-width: 1.5; stroke-dasharray: 3 3; opacity: 0.8; }
+.diagramm .fadenkreuz { stroke: var(--text); stroke-width: 1; opacity: 0.5; }
+.diagramm .marke { stroke: #1f1811; stroke-width: 2; }
+.diagramm-tip {
+  position: absolute; top: 18px; pointer-events: none; z-index: 2;
+  min-width: 120px; padding: 5px 8px; font-size: 12px;
+  background: rgba(12, 27, 25, 0.95); border: 1px solid var(--rand); border-radius: 4px;
+}
+.diagramm-tip .tip-zeit { color: var(--leise); font-size: 11px; margin-bottom: 2px; }
+.diagramm-tip b { color: var(--text); }
+.statistik-tabelle { overflow-x: auto; }
+.statistik-tabelle table { border-collapse: collapse; font-size: 11px; width: 100%; }
+.statistik-tabelle th, .statistik-tabelle td { padding: 3px 5px; text-align: right; border-bottom: 1px solid rgba(63, 94, 82, 0.4); white-space: nowrap; }
+.statistik-tabelle th { position: sticky; top: 0; background: #172e29; color: var(--gold); font-weight: 600; }
+.statistik-tabelle td:first-child, .statistik-tabelle th:first-child { text-align: left; }
+
+/* --- God Mode ------------------------------------------------------------------------ */
+
+.godmode {
+  display: flex; justify-content: center; align-items: center; gap: 10px;
+  padding: 8px 12px;
+  background: #11241f;
+  border-top: 1px solid var(--rand);
+}
+.godmode-titel { font: 500 17px var(--titel); color: var(--gold); margin-right: 8px; }
+.eingriff {
+  display: flex; align-items: center; gap: 8px;
+  min-width: 0; padding: 7px 14px;
+  background: var(--tafel); color: var(--text);
+  border: 1px solid var(--rand); border-radius: 8px;
+  font: 13px var(--schrift); cursor: pointer;
+}
+.eingriff .symbol { color: var(--gold); font-size: 17px; line-height: 1.1; }
+.eingriff:hover:not(:disabled) { border-color: var(--gold); box-shadow: 0 0 10px rgba(151, 204, 172, 0.35); }
+.eingriff:disabled { opacity: 0.35; cursor: default; }
+
+dialog {
+  background: #172e29; color: var(--text);
+  border: 1px solid var(--gold); border-radius: 10px;
+  padding: 18px 22px; width: min(420px, 92vw);
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+}
+dialog::backdrop { background: rgba(0, 0, 0, 0.55); }
+dialog h2 { margin: 0 0 8px; font: 600 18px var(--titel); color: var(--gold); }
+dialog label { display: block; margin: 12px 0 4px; font-size: 13px; }
+dialog label output { float: right; color: var(--gold-hell); }
+dialog input[type="range"] { width: 100%; accent-color: var(--gold); }
+dialog input[type="number"], dialog input[type="password"] {
+  width: 100%; padding: 6px 8px;
+  background: #0c1b19; color: var(--text);
+  border: 1px solid var(--rand); border-radius: 4px; font: inherit;
+}
+.dialog-knoepfe { display: flex; gap: 8px; justify-content: flex-end; margin-top: 16px; }
+.dialog-knoepfe .knopf { width: auto; margin: 0; padding: 6px 14px; }
+.knopf.gold { background: #3f412c; border-color: var(--gold); color: var(--gold-hell); }
+.fehler { color: #f0a090; font-size: 13px; }
+
+#meldung {
+  position: fixed; left: 50%; bottom: 90px; transform: translateX(-50%);
+  max-width: min(600px, 90vw); padding: 10px 16px;
+  background: rgba(18, 38, 33, 0.96); border: 1px solid var(--gold); border-radius: 8px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
+}
+
+/* --- Schmale Bildschirme (Tablet hochkant, Handy) ----------------------------------- */
+
+@media (max-width: 900px) {
+  body { height: auto; }
+  main { grid-template-columns: minmax(0, 1fr); }
+  .karte-rahmen { height: clamp(300px, 52svh, 560px); order: -1; }
+  .feld.lauf { margin-left: 0; }
+  .godmode { flex-wrap: wrap; }
+  .eingriff { min-width: 80px; }
+}
+
+/* Gesellschaft */
+.beliebt, .verlauf { width: 100%; max-width: 340px; display: block; margin: 0 auto 4px; }
+.beliebt .gitter, .verlauf .gitter { stroke: rgba(168, 152, 124, 0.18); stroke-width: 1; }
+.beliebt .gitter.null, .verlauf .gitter.null { stroke: rgba(168, 152, 124, 0.5); }
+.beliebt .achse, .verlauf .achse { fill: var(--leise); font-size: 10px; }
+.beliebt-zeile { cursor: pointer; }
+.beliebt-zeile .treffer { fill: transparent; }
+.beliebt-zeile:hover .treffer { fill: rgba(151, 204, 172, 0.08); }
+.beliebt-name { fill: var(--text); font-size: 11px; }
+.beliebt-wert { fill: var(--leise); font-size: 10px; }
+.beliebt .gut { fill: var(--gut); }
+.beliebt .schlecht { fill: var(--schlecht); }
+.beliebt .neutral { fill: var(--leise); }
+.verlauf-linie { cursor: pointer; }
+.verlauf-linie .treffer { fill: none; stroke: transparent; stroke-width: 8; }
+.verlauf-linie .linie { fill: none; stroke: rgba(168, 152, 124, 0.35); stroke-width: 1.2; stroke-linejoin: round; }
+.verlauf-name { fill: var(--text); font-size: 11px; visibility: hidden; paint-order: stroke; stroke: var(--grund); stroke-width: 3px; }
+.verlauf-linie:hover .linie, .verlauf-linie.gewaehlt .linie { stroke: var(--gold-hell); stroke-width: 2.5; }
+.verlauf-linie:hover .verlauf-name, .verlauf-linie.gewaehlt .verlauf-name { visibility: visible; }
+.verlauf-linie:hover { isolation: isolate; }
+.netz { width: 100%; max-width: 340px; display: block; margin: 0 auto; }
+.netz-punkt { cursor: pointer; }
+.netz-name { fill: var(--text); font-size: 10px; }
+.netz-paar-grund { stroke: var(--grund, #1d1a16); stroke-width: 5; stroke-linecap: round; }
+.netz-paar { stroke: #ff86b4; stroke-width: 3; stroke-dasharray: 6 3; }
+.paar { display: inline-block; margin-right: 0.8em; white-space: nowrap; }
+.paar-zeichen { color: #ff86b4; font-weight: bold; }
+#gesellschaft .link { cursor: pointer; text-decoration: underline dotted; }
+.regeln { padding-left: 1.4em; margin: 0.3em 0; }
+.regeln li { margin: 0.25em 0; }
+.regeln.alt { opacity: 0.7; text-decoration: line-through; }
+.aemter { padding-left: 1.2em; margin: 0.3em 0; }
+.aemter li { margin: 0.25em 0; cursor: pointer; }
+.abschnitt > summary { cursor: pointer; list-style: none; }
+.abschnitt > summary::-webkit-details-marker { display: none; }
+.abschnitt > summary h3 { display: inline-block; }
+.abschnitt > summary h3::before { content: "▸ "; display: inline-block; width: 1em; color: var(--gold); }
+.abschnitt[open] > summary h3::before { content: "▾ "; }
+.abschnitt > summary h3 .leise { font-weight: 400; margin-left: 0.3em; }
+.versammlung { border-left: 2px solid var(--rand); padding: 0.2em 0 0.2em 0.6em; margin: 0.4em 0; }
+.versammlung p { margin: 0.3em 0; }
+.ansehen { width: 100%; border-collapse: collapse; font-size: 0.9em; }
+.ansehen th, .ansehen td { text-align: left; padding: 0.15em 0.3em; border-bottom: 1px solid rgba(63, 94, 82, 0.5); }
+.ansehen tr { cursor: pointer; }
+.ansehen tr:hover { background: rgba(151, 204, 172, 0.08); }
+.ansehen .gut { color: var(--gut); }
+.ansehen .schlecht { color: var(--schlecht); }
+
+/* Gebäudeliste im Reiter „Gesellschaft“ */
+.gebaeude { list-style: none; margin: 0; padding: 0; }
+.gebaeude li { margin-bottom: 0.5rem; }
+
+/* Link zur 3D-Ansicht in der Kopfleiste */
+a.feld { color: inherit; text-decoration: none; }
+.pfeil { font-size: 11px; margin-left: 3px; display: inline-block; width: 1em; text-align: center; }
+.pfeil.hoch { color: var(--gut); }
+.pfeil.runter { color: var(--schlecht); }
+
+/* Dorfchronik */
+:root { color-scheme: dark; accent-color: var(--gold); }
+* { scrollbar-width: thin; scrollbar-color: #48665a transparent; }
+:focus-visible { outline: 2px solid var(--gold-hell); outline-offset: 2px; }
+.leiste { align-items: center; padding: 12px 18px; gap: 8px; }
+.marke { display: flex; align-items: center; gap: 9px; color: var(--gold); margin-right: 12px; }
+.marke div { font: 22px/1 var(--titel); letter-spacing: 0.14em; }
+.marke small { display: block; font: 600 9px/1.7 var(--schrift); color: var(--leise);
+  letter-spacing: 0.2em; text-transform: uppercase; }
+.feld { background: transparent; padding: 4px 10px; border: 0; font-variant-numeric: tabular-nums; }
+.vorraete { border-inline: 1px solid var(--rand); border-radius: 0; }
+#zu-3d, .ki-kosten { border: 1px solid var(--rand); }
+#laufstatus { min-width: 0; font-size: 12px; color: var(--leise); white-space: normal; }
+#verbindung { box-shadow: none; width: 8px; height: 8px; }
+.tafel, .karte-rahmen { border-radius: 15px; min-width: 0; }
+.tafel { overflow-wrap: anywhere; }
+.tafel h2 { border: 0; padding: 0; color: var(--text); }
+#liste-zahl { font: 600 12px var(--schrift); vertical-align: middle; color: var(--gold);
+  border-radius: 20px; background: #e6be7918; padding: 4px 9px; }
+.sortierung, .paarwahl { display: flex; align-items: center; gap: 6px; }
+#suche, select { font: 13px var(--schrift); color: var(--text); min-width: 0;
+  background: #10211e; border: 1px solid var(--rand); border-radius: 8px; padding: 8px; }
+#suche { flex: 1; width: 0; }
+#sortierung { max-width: 46%; }
+#bewohnerliste .mini .balken { height: 4px; }
+#bewohnerliste li { font-weight: 600; }
+#bewohnerliste .unter { margin-top: 1px; font-weight: 400; }
+.karten-kopf, .karten-knopfe, .karten-orte { position: absolute; color: var(--text); background: #0e231ff0;
+  box-shadow: 0 3px 14px #06120d33; border-radius: 10px; border: 1px solid #ffffff24; }
+.karten-kopf { display: flex; align-items: center; gap: 12px; top: 14px; left: 14px; padding: 8px 13px;
+  pointer-events: none; max-width: calc(100% - 28px); }
+#weltname { font: 19px var(--titel); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#karten-status { color: #bce2be; text-transform: uppercase; font: 700 10px var(--schrift); letter-spacing: .12em; }
+.karten-knopfe { right: 14px; bottom: 14px; display: grid; }
+.karten-knopfe button { height: 39px; width: 40px; font-size: 20px; color: inherit; border: 0;
+  cursor: pointer; background: transparent; }
+.karten-knopfe button + button { border-top: 1px solid #ffffff30; }
+.karten-orte { left: 14px; bottom: 14px; display: flex; }
+.karten-orte button { background: transparent; color: inherit; border: 0; padding: 10px 13px;
+  font: 600 13px var(--schrift); cursor: pointer; }
+.karten-orte button + button { border-left: 1px solid #ffffff30; }
+.karten-knopfe button:hover, .karten-orte button:hover { color: var(--gold-hell); }
+#tooltip { z-index: 1; max-width: 90%; white-space: normal; }
+#aktivitaeten { display: flex; gap: 5px; flex-wrap: wrap; margin-bottom: 16px; }
+#aktivitaeten button { font: 12px var(--schrift); border-radius: 8px; color: var(--text);
+  border: 1px solid #395249; background: #203c33; padding: 7px 9px; cursor: pointer; }
+#aktivitaeten b { color: var(--gold-hell); font-size: 15px; margin-right: 6px; }
+#aktivitaeten button:hover { border-color: var(--gold); }
+.reiter { justify-content: space-between; margin-block: 4px 14px; }
+.reiter button { padding: 9px 3px; }
+#filter { width: 100%; margin-bottom: 8px; }
+.ereignisliste li { position: relative; line-height: 1.55; }
+.ereignisliste li:not(.leer)::before { content: ""; position: absolute; top: 18px; left: 0;
+  width: 7px; height: 7px; background: #7cb298; border-radius: 50%; }
+.ereignisliste li:is(.art-geschichte,.art-fest,.art-gespraech,.art-geburt)::before { background: var(--gold); }
+.ereignisliste .wann { font-size: 11px; margin-bottom: 4px; }
+.ereignisliste .beziehung-aenderung { padding: 6px 8px; background: #0f201d; border-radius: 6px; font-size: 12px; }
+.paarwahl select { flex: 1; }
+#stimmen > div { background: #0f211e; padding: 12px; margin-top: 9px; border-radius: 10px; font-size: 12px; }
+#stimmen strong { color: var(--text); font-size: 14px; }
+#stimmen > div > div { display: grid; grid-template-columns: 66px 1fr 44px; align-items: center;
+  font-variant-numeric: tabular-nums; color: var(--leise); margin-top: 7px; gap: 8px; }
+#stimmen span { height: 7px; background: linear-gradient(90deg, #324c45 49%, #85978e 49% 51%, #324c45 51%);
+  position: relative; border-radius: 4px; }
+#stimmen i { position: absolute; height: 100%; left: 50%; background: var(--gut); border-radius: 4px; }
+#stimmen .negativ { right: 50%; left: auto; background: var(--schlecht); }
+@media (max-width: 1100px) {
+  .leiste { gap: 5px; padding: 9px; }
+  .feld { padding: 3px 5px; }
+  .feld.lauf { gap: 5px; }
+  main { gap: 8px; padding: 8px; }
+}
+@media (max-width: 900px) {
+  .links { max-height: 420px; }
+  .rechts { order: 0; }
+  .godmode-titel { display: none; }
+  .eingriff { flex: 1; justify-content: center; }
+  .lauf { flex: 1; justify-content: center; }
+  #bewohnerliste li { padding: 10px 4px; }
+}
+@media (max-width: 580px) {
+  .marke { gap: 5px; margin: 0; }
+  .marke svg { width: 25px; height: 32px; }
+  .marke div { font-size: 17px; }
+  .marke small { display: none; }
+  .feld.zeit { margin-left: auto; font-size: 14px; }
+  .feld.vorraete { gap: 11px; }
+  .feld.lauf { flex-basis: 100%; justify-content: space-between; }
+  .steuerknopf { min-width: 36px; height: 36px; }
+  .tafel { padding: 14px 12px; }
+  .reiter { flex-wrap: wrap; }
+  .reiter button { min-height: 40px; }
+  .godmode { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .eingriff { padding: 10px 4px; }
+}

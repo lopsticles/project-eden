@@ -1,0 +1,17 @@
+Spiele Eden nach (welt.db → nachspiel.db) bis Tag 1 · Frühling · Jahr 2 · 00:00 …
+  Tag 31 · Frühling · Jahr 1 · 00:00
+  Tag 61 · Frühling · Jahr 1 · 00:00
+  Tag 91 · Sommer · Jahr 1 · 00:00
+  Tag 121 · Sommer · Jahr 1 · 00:00
+  Tag 151 · Sommer · Jahr 1 · 00:00
+  Tag 181 · Herbst · Jahr 1 · 00:00
+  Tag 211 · Herbst · Jahr 1 · 00:00
+  Tag 241 · Herbst · Jahr 1 · 00:00
+  Tag 271 · Winter · Jahr 1 · 00:00
+  Tag 301 · Winter · Jahr 1 · 00:00
+  Tag 331 · Winter · Jahr 1 · 00:00
+  Tag 1 · Frühling · Jahr 2 · 00:00
+Fertig: 8640 Stunden, 18184 KI-Antworten aus der Aufzeichnung (Kosten 0 $).
+  Vergleich mit dem Original: identisch.
+Die Kopie ist eine eigene Welt und kann weiterlaufen: eden lauf --datei nachspiel.db --tage 10
+exit 0

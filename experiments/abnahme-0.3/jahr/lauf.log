@@ -1,0 +1,19 @@
+Die Welt Eden ist erschaffen: 20 Bewohner, Startwert 4711.
+Gespeichert unter welt.db. Weiter mit: eden lauf --tage 30
+Eden: Tag 1 · Frühling · Jahr 1 · 00:00 → läuft 8640 Stunden …
+  KI aktiv: openrouter:qwen/qwen3.7-flash · Budget 0.0000 $ von 2.50 $ verbraucht
+  KI: bisher 1.3677 $ von 2.50 $ verbraucht
+  … 2151 frühere Ereignisse (alle mit --alle)
+  Tag 360 · Winter · Jahr 1 · 23:00 | Eberhard und Berta reden. Eberhard: „Ich halte Abstand zu dir, Berta, denn deine Aggression ist mir zu gefährlich. Wir brauchen keine Worte, die nur Chaos stiften.“ – Berta: „Deine Angst ist lauter als meine Axt, Eberhard. Geh weg, bevor ich dich fürchtest nicht mehr.“
+  Tag 1 · Frühling · Jahr 2 · 00:00 | Jutta hat ein neues Ziel: Ich muss heute noch Otto aufsuchen und ihn um eine Nacht Unterschlupf bitten, bevor die Nacht hereinbricht.
+  Tag 1 · Frühling · Jahr 2 · 00:00 | Hedwig hat ein neues Ziel: Ich muss今夜 einen funktionierenden Schlafplatz im neuen Unterschlupf etablieren, um nicht wieder obdachlos zu werden.
+Eden jetzt: Tag 1 · Frühling · Jahr 2 · 00:00 · 8640 Stunden simuliert · gespeichert
+Standardmodell: openrouter:qwen/qwen3.7-flash
+Budget:         1.3677 $ von 2.50 $ ausgegeben (noch 1.1323 $)
+Anbieter:
+  lokal        ollama      
+  openrouter   openrouter  Schlüssel eingetragen
+  test         test        
+Anfragen:       18.184 (39 fehlgeschlagen), 34.495.355 Tokens hinein, 2.573.449 heraus
+exit 0
+Sun Nov 29 01:59:41 PM CET 2026

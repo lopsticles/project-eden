@@ -1,0 +1,11 @@
+# Startet eden-sicherung.service einmal am Tag (nachts, mit etwas Streuung).
+[Unit]
+Description=PROJECT EDEN – tägliche Sicherung
+
+[Timer]
+OnCalendar=*-*-* 03:30
+RandomizedDelaySec=15min
+Persistent=true
+
+[Install]
+WantedBy=timers.target

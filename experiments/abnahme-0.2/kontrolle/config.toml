@@ -1,0 +1,4 @@
+[ki]
+standard = "openrouter:qwen/qwen3.7-flash"
+budget_usd = 5.0
+gesellschaft = false  # Kontrolllauf ohne die Möglichkeiten aus Phase 6

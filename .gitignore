@@ -1,0 +1,47 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+
+# Private Einstellungen und Schlüssel
+config.local.toml
+.env
+*.key
+
+# Laufzeitdaten (Welten, Datenbanken)
+data/
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sperre
+
+# Godot
+godot/.godot/
+godot/export/
+# 3D-Ansicht für den Browser: gebaut von CI, geholt mit `eden ansicht holen` (Zweig ansicht-3d)
+eden/server/web3d/
+eden/server/web3d.neu/
+
+# Blender-Sicherungen
+*.blend1
+*.blend2
+
+# Betriebssysteme
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Fremde Modelle mit ungeklärter Lizenz (nur lokal, siehe docs/modell-pakete.md)
+godot/fremd/
+# Rohbilder der Oberflächen-Strukturen (Gemini), umgerechnet liegen sie in godot/texturen/
+texturen_roh/
+experiments/**/openrouter-preise.json
+
+/config.toml

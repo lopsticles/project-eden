@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
+  <!-- PROJECT EDEN: ein Baum in den Farben der Oberfläche (Grund #15110c, Gold #d9b45a) -->
+  <rect x="2" y="2" width="60" height="60" rx="12" fill="#15110c" stroke="#d9b45a" stroke-width="3"/>
+  <path d="M29 56 L30 38 L22 31 L25 29 L31 34 L31 24 L34 24 L34 33 L40 27 L43 29 L35 38 L36 56 Z" fill="#d9b45a"/>
+  <circle cx="32" cy="22" r="13" fill="#6dbb4f"/>
+  <circle cx="22" cy="28" r="8" fill="#6dbb4f"/>
+  <circle cx="42" cy="28" r="8" fill="#6dbb4f"/>
+  <circle cx="36" cy="17" r="4" fill="#f0d78c" opacity="0.55"/>
+  <rect x="14" y="55" width="36" height="3" rx="1.5" fill="#d9b45a"/>
+</svg>

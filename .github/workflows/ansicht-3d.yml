@@ -1,0 +1,68 @@
+# Baut die 3D-Ansicht (godot/) für den Browser und legt das Ergebnis in den Zweig `ansicht-3d`.
+# Der Zweig hat immer genau einen Commit (wird überschrieben), damit das Repository nicht mit jedem
+# Bau um die Größe des Exports wächst. Holen: `eden ansicht holen` (docs/ansicht-3d.md).
+name: 3D-Ansicht bauen
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "godot/**"
+      - ".github/workflows/ansicht-3d.yml"
+  workflow_dispatch:
+
+concurrency:
+  group: ansicht-3d
+  cancel-in-progress: true
+
+permissions:
+  contents: write
+
+env:
+  GODOT_VERSION: "4.7.2"
+
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Godot und Exportvorlagen aus dem Zwischenspeicher
+        id: cache
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/godot
+            ~/.local/share/godot/export_templates
+          key: godot-${{ env.GODOT_VERSION }}
+
+      - name: Godot ${{ env.GODOT_VERSION }} herunterladen
+        if: steps.cache.outputs.cache-hit != 'true'
+        run: |
+          basis="https://github.com/godotengine/godot-builds/releases/download/${GODOT_VERSION}-stable"
+          mkdir -p ~/godot ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+          curl -fsSL -o godot.zip "$basis/Godot_v${GODOT_VERSION}-stable_linux.x86_64.zip"
+          unzip -q godot.zip -d ~/godot && mv ~/godot/Godot_v*_linux.x86_64 ~/godot/godot
+          curl -fsSL -o vorlagen.tpz "$basis/Godot_v${GODOT_VERSION}-stable_export_templates.tpz"
+          unzip -q -j vorlagen.tpz 'templates/web_*' -d ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+          echo "${GODOT_VERSION}.stable" > ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable/version.txt
+          rm godot.zip vorlagen.tpz
+          ls -la ~/.local/share/godot/export_templates/${GODOT_VERSION}.stable
+
+      - name: Importieren und für den Browser exportieren
+        run: |
+          mkdir -p eden/server/web3d
+          ~/godot/godot --headless --path godot --import 2>&1 | tail -20
+          ~/godot/godot --headless --path godot --export-release "Web" ../eden/server/web3d/index.html 2>&1 | tail -40
+          test -s eden/server/web3d/index.html && test -s eden/server/web3d/index.pck
+          ls -la eden/server/web3d
+
+      - name: In den Zweig ansicht-3d legen
+        run: |
+          cd eden/server/web3d
+          git init -q -b ansicht-3d
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -q -m "3D-Ansicht aus ${GITHUB_SHA::7} (Godot ${GODOT_VERSION})"
+          git push -f "https://x-access-token:${{ secrets.GITHUB_TOKEN }}@github.com/${GITHUB_REPOSITORY}.git" ansicht-3d

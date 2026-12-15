@@ -1,0 +1,14 @@
+# Reverse-Proxy für einen gemieteten Server – siehe docs/betrieb-selbst.md, Teil B.
+# Caddy holt das HTTPS-Zertifikat selbst und reicht auch die Live-Verbindung (/api/live) durch.
+# Eden muss dahinter mit --host 127.0.0.1 --schluessel-pflicht laufen.
+
+eden.example.org {
+	encode gzip
+	reverse_proxy 127.0.0.1:8000
+
+	# Nur bestimmte Personen sollen zuschauen? Dann einschalten.
+	# Passwort-Hash erzeugen mit: caddy hash-password
+	# basic_auth {
+	# 	zuschauer $2a$14$…
+	# }
+}

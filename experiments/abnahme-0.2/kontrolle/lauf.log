@@ -1,0 +1,19 @@
+Die Welt Eden ist erschaffen: 20 Bewohner, Startwert 4711.
+Gespeichert unter welt.db. Weiter mit: eden lauf --tage 30
+Eden: Tag 1 · Frühling · Jahr 1 · 00:00 → läuft 2160 Stunden …
+  KI aktiv: openrouter:qwen/qwen3.7-flash · Budget 0.0000 $ von 5.00 $ verbraucht
+  KI: bisher 0.2611 $ von 5.00 $ verbraucht
+  … 775 frühere Ereignisse (alle mit --alle)
+  Tag 90 · Frühling · Jahr 1 · 22:00 | Wolfram und Hedwig reden. Wolfram: „Hedwig, ich bin nicht tot. Lass die Worte fallen und zeig mir, wie deine Fallen funktionieren, wenn du mich wirklich brauchst.“ – Hedwig: „Deine Worte sind schwach wie dein Körper. Geh weg, bevor ich dich für Wild halte.“
+  Tag 91 · Sommer · Jahr 1 · 00:00 | Cedric hat ein neues Ziel: Ich stürme sofort in den Wald, um dringend essbare Beeren und Wasser zu finden, bevor meine Kraft versiegt.
+  Tag 91 · Sommer · Jahr 1 · 00:00 | Adelheid hat ein neues Ziel: Ich werde Ursulas Listen im Schlaf prüfen, um ihre Lügen aufzudecken.
+Eden jetzt: Tag 91 · Sommer · Jahr 1 · 00:00 · 2160 Stunden simuliert · gespeichert
+Standardmodell: openrouter:qwen/qwen3.7-flash
+Budget:         0.2611 $ von 5.00 $ ausgegeben (noch 4.7389 $)
+Anbieter:
+  lokal        ollama      
+  openrouter   openrouter  Schlüssel eingetragen
+  test         test        
+Anfragen:       5.539 (6 fehlgeschlagen), 6.369.076 Tokens hinein, 538.441 heraus
+exit 0
+Sat Nov 28 11:50:23 AM CET 2026
